@@ -21,6 +21,8 @@ env:
   ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
   TF_VAR_state_storage_account: ${{ vars.STATE_STORAGE_ACCOUNT }}
   TF_VAR_owner_email: ${{ vars.OWNER_EMAIL }}
+  TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  ARM_STORAGE_USE_AZUREAD: "true"
 
 jobs:
   drift:
@@ -34,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [01-foundation, 03-evidence-store, 04-reporting, 06-enforcement]
+        stage: [00-state, 01-foundation, 02-activation, 03-evidence-store, 04-reporting, 06-enforcement]
     steps:
       - uses: actions/checkout@v4
 
@@ -46,13 +48,21 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
+      - name: write backend.hcl (gitignored locally, generated here)
+        run: |
+          cat > labs/03-foundation/backend.hcl <<HCL
+          resource_group_name  = "rg-grc-tfstate"
+          storage_account_name = "${{ vars.STATE_STORAGE_ACCOUNT }}"
+          container_name       = "tfstate"
+          HCL
+
       - name: plan with detailed exit code
         id: plan
         working-directory: stages/${{ matrix.stage }}
         continue-on-error: true
         run: |
           terraform init -input=false -backend-config=../../labs/03-foundation/backend.hcl
-          terraform plan -input=false -detailed-exitcode -no-color -out=drift.plan \
+          terraform plan -input=false -lock-timeout=5m -detailed-exitcode -no-color -out=drift.plan \
             2>&1 | tee plan-output.txt
           echo "exitcode=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 

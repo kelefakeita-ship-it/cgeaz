@@ -1,0 +1,2206 @@
+[
+  {
+    "id": "map-iso27001-bsi-gspp-source",
+    "frameworkId": "iso-27001-2022",
+    "type": "source",
+    "source": "BSI-Bund/Stand-der-Technik-Bibliothek@6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5 control_layer/Mappings/ISO-27001-zu-GSpp/ISO27001-AnnexA-to-GS++-mapping_collection.json",
+    "version": "1.0.1-qa",
+    "attribution": "Source: Bundesamt für Sicherheit in der Informationstechnik (BSI), Stand-der-Technik-Bibliothek, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Reduced to IDs, titles and structure; requirement text omitted. Changes: reformatted as Cosmos documents.",
+    "unresolvedTargets": [
+      "PERF.1.1.1",
+      "PERF.6.1.3"
+    ]
+  },
+  {
+    "id": "map-iso27001-5-1-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.1",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.5.1.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.5.1.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.10.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERF.1.3",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-2-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.2",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.9.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.9.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-3-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.3",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.9.1.1.3",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-4-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.4",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.5.1.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.5.1.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.9.1.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.11.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.11.2",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-5-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.5",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.10.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.10.1.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-6-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.6",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.10.1.1",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-7-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.7",
+    "bsiGSpp": [
+      {
+        "controlId": "DET.5.8",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.5.8.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-8-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.8",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.10.1.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.9.1.1.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-9-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.9",
+    "bsiGSpp": [
+      {
+        "controlId": "ASST.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.2.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.2.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.2.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.2.4",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-10-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.10",
+    "bsiGSpp": [
+      {
+        "controlId": "ASST.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.2.1.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-11-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.11",
+    "bsiGSpp": [
+      {
+        "controlId": "PERS.6.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.8.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.6.6",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-12-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.12",
+    "bsiGSpp": [
+      {
+        "controlId": "ASST.2.4",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-13-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.13",
+    "bsiGSpp": [
+      {
+        "controlId": "ASST.3.3",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "ASST.3.4",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-14-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.14",
+    "bsiGSpp": [
+      {
+        "controlId": "ASST.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.4.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.4.5",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-15-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.15",
+    "bsiGSpp": [
+      {
+        "controlId": "BER.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.5.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.3.3",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-16-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.16",
+    "bsiGSpp": [
+      {
+        "controlId": "BER.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.3.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.2.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.3.13",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERS.6.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-17-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.17",
+    "bsiGSpp": [
+      {
+        "controlId": "SENS.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.4.1.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.4.1.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.6.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.6.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.3.19",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-18-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.18",
+    "bsiGSpp": [
+      {
+        "controlId": "BER.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.5.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.5.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.5.8",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-19-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.19",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.1.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.4",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-20-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.20",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.4.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.11",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.12",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-21-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.21",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.1.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.4.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.4.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.4.8",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.6.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.7.4.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.7.4.12",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-22-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.22",
+    "bsiGSpp": [
+      {
+        "controlId": "DLS.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DLS.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.9",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.11",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-23-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.23",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.1.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.1.7",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.2.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.2.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.6.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DLS.3.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DLS.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.3.4",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-24-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.24",
+    "bsiGSpp": [
+      {
+        "controlId": "REA.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "REA.1.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.2.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-25-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.25",
+    "bsiGSpp": [
+      {
+        "controlId": "DET.6.1",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-26-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.26",
+    "bsiGSpp": [
+      {
+        "controlId": "REA.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "REA.2.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "REA.2.6",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-27-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.27",
+    "bsiGSpp": [
+      {
+        "controlId": "REA.3.1",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-28-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.28",
+    "bsiGSpp": [
+      {
+        "controlId": "REA.2.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "REA.2.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "REA.2.5.2",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-29-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.29",
+    "bsiGSpp": [
+      {
+        "controlId": "NOT.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.3.6",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-30-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.30",
+    "bsiGSpp": [
+      {
+        "controlId": "NOT.1.1.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.15",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.16",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-31-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.31",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.3.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.3.1.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERF.2.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-32-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.32",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.5.8",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "BES.2.1.5",
+        "relationship": "intersects-with"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-33-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.33",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.6.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.7.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.5",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-34-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.34",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.3.1.1",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "GC.3.1.2",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "PERF.2.1",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "ASST.3.7",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "ASST.3.8",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "BES.2.2",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "BES.2.3",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "ASST.2.1",
+        "relationship": "intersects-with"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-35-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.35",
+    "bsiGSpp": [
+      {
+        "controlId": "PERF.3.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERF.3.1.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERF.4.1.4",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-36-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.36",
+    "bsiGSpp": [
+      {
+        "controlId": "PERF.2.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-5-37-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "5.37",
+    "bsiGSpp": [
+      {
+        "controlId": "GC.10.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.1.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GC.11.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-6-1-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "6.1",
+    "bsiGSpp": [
+      {
+        "controlId": "PERS.3.5",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "PERS.3.6",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "PERS.3.6.1",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-6-2-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "6.2",
+    "bsiGSpp": [
+      {
+        "controlId": "PERS.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERS.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERS.3.3",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-6-3-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "6.3",
+    "bsiGSpp": [
+      {
+        "controlId": "PERS.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERS.4.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.7",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.1.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-6-4-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "6.4",
+    "bsiGSpp": [
+      {
+        "controlId": "PERS.5.1",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-6-5-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "6.5",
+    "bsiGSpp": [
+      {
+        "controlId": "PERS.6.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERS.6.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERS.6.1.2",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-6-6-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "6.6",
+    "bsiGSpp": [
+      {
+        "controlId": "PERS.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "PERS.3.3",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-6-7-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "6.7",
+    "bsiGSpp": [
+      {
+        "controlId": "SENS.8.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.9.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.9.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.9.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.9.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.9.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.9.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.3.2",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-6-8-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "6.8",
+    "bsiGSpp": [
+      {
+        "controlId": "DET.2.1",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "SENS.2.8",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-1-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.1",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.2.1",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-2-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.2",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.3.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.3.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.3.3.3",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-3-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.3",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.6.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.3.5",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-4-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.4",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.3.1",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-5-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.5",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.10.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.10.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.10.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.8.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.9.4",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-6-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.6",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.4.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.4.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.7.18",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-7-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.7",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.5.1",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "GEB.5.2",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-8-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.8",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.6.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.6.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.5.2",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-9-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.9",
+    "bsiGSpp": [
+      {
+        "controlId": "SENS.8.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.9.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.9.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.9.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.3.4",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-10-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.10",
+    "bsiGSpp": [
+      {
+        "controlId": "NOT.4.9",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.3.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.3.13",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.3.15",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.7.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.7.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.8.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-11-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.11",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.9.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.9.1.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.10.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-12-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.12",
+    "bsiGSpp": [
+      {
+        "controlId": "GEB.9.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.9.5.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-13-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.13",
+    "bsiGSpp": [
+      {
+        "controlId": "ASST.5.1",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "ASST.5.2",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "ASST.5.3",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "ASST.5.4",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "ASST.5.5",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "ASST.5.6",
+        "relationship": "equivalent-to"
+      },
+      {
+        "controlId": "ASST.5.7",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-7-14-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "7.14",
+    "bsiGSpp": [
+      {
+        "controlId": "ASST.7.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.7.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.7.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.7.7",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-1-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.1",
+    "bsiGSpp": [
+      {
+        "controlId": "SENS.8.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.3.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.3.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.3.7",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-2-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.2",
+    "bsiGSpp": [
+      {
+        "controlId": "BER.3.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.5.1.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.6.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.10.2",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-3-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.3",
+    "bsiGSpp": [
+      {
+        "controlId": "BER.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.5.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.5.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.6.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.6.13",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-4-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.4",
+    "bsiGSpp": [
+      {
+        "controlId": "DEV.2.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.4.10",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-5-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.5",
+    "bsiGSpp": [
+      {
+        "controlId": "KONF.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.11.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.6.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.6.5",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-6-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.6",
+    "bsiGSpp": [
+      {
+        "controlId": "DET.4.15",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.4.16",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.4.17",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.9.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.9.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.9.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.9.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.9.2",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-7-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.7",
+    "bsiGSpp": [
+      {
+        "controlId": "KONF.7.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.7.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.7.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.7.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.7.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.3.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-8-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.8",
+    "bsiGSpp": [
+      {
+        "controlId": "DET.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.5.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.5.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.5.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.5.9",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.5.10",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-9-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.9",
+    "bsiGSpp": [
+      {
+        "controlId": "KONF.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.2.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.2.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.10.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.10.5",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-10-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.10",
+    "bsiGSpp": [
+      {
+        "controlId": "ASST.7.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.7.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ASST.7.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.6.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.6.2.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-11-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.11",
+    "bsiGSpp": [
+      {
+        "controlId": "ASST.3.7",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "ASST.3.8",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "TEST.3.1.3",
+        "relationship": "intersects-with"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-12-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.12",
+    "bsiGSpp": [
+      {
+        "controlId": "DET.4.5",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "ASST.4.2",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "ASST.4.3",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "ASST.3.10",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "ASST.3.11",
+        "relationship": "intersects-with"
+      },
+      {
+        "controlId": "ASST.3.12",
+        "relationship": "intersects-with"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-13-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.13",
+    "bsiGSpp": [
+      {
+        "controlId": "NOT.4.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.7",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.8",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.10",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.14",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.15",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "NOT.4.16",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-14-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.14",
+    "bsiGSpp": [
+      {
+        "controlId": "ARCH.8.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.8.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.8.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.9.1.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "GEB.10.1.3",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-15-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.15",
+    "bsiGSpp": [
+      {
+        "controlId": "DET.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.3.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.3.4",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-16-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.16",
+    "bsiGSpp": [
+      {
+        "controlId": "DET.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.4.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.4.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.4.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.4.11",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.4.12",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.4.13",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.4.14",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-17-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.17",
+    "bsiGSpp": [
+      {
+        "controlId": "KONF.4.5",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-18-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.18",
+    "bsiGSpp": [
+      {
+        "controlId": "BER.3.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.6.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.6.7",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "SENS.10.2",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-19-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.19",
+    "bsiGSpp": [
+      {
+        "controlId": "KONF.7.9",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.7.10",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DET.5.10.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-20-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.20",
+    "bsiGSpp": [
+      {
+        "controlId": "ARCH.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.5.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.6.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-21-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.21",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.5.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DLS.3.1.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-22-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.22",
+    "bsiGSpp": [
+      {
+        "controlId": "ARCH.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.2.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.2.3",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-23-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.23",
+    "bsiGSpp": [
+      {
+        "controlId": "ARCH.5.1.10",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-24-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.24",
+    "bsiGSpp": [
+      {
+        "controlId": "KONF.2.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.10.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.14.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.7.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.7.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.7.8",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BER.7.15",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-25-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.25",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.4.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.6.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-26-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.26",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.4.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.4.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.4.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.4.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.2.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-27-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.27",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.4.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.2.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.2.6",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-28-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.28",
+    "bsiGSpp": [
+      {
+        "controlId": "DEV.2.6.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.2.6.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.3.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.3.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.3.4",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-29-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.29",
+    "bsiGSpp": [
+      {
+        "controlId": "TEST.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.3.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.3.1.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.3.1.5",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.3.1.10",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.4.11",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "DEV.6.1",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-30-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.30",
+    "bsiGSpp": [
+      {
+        "controlId": "BES.4.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.4.5.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.6",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "BES.5.11",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-31-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.31",
+    "bsiGSpp": [
+      {
+        "controlId": "ARCH.7.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "ARCH.2.2.8",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "KONF.6.1.3",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-32-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.32",
+    "bsiGSpp": [
+      {
+        "controlId": "TEST.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.1.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.2.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.2.2",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.4.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.4.3",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.4.4",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.5.5",
+        "relationship": "subset-of"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-33-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.33",
+    "bsiGSpp": [
+      {
+        "controlId": "TEST.3.1.3",
+        "relationship": "equivalent-to"
+      }
+    ]
+  },
+  {
+    "id": "map-iso27001-8-34-bsi-gspp",
+    "frameworkId": "iso-27001-2022",
+    "type": "isoToBsi",
+    "iso27001": "8.34",
+    "bsiGSpp": [
+      {
+        "controlId": "TEST.1.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.3.1",
+        "relationship": "subset-of"
+      },
+      {
+        "controlId": "TEST.4.1",
+        "relationship": "subset-of"
+      }
+    ]
+  }
+]

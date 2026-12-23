@@ -30,3 +30,21 @@ output "remediation_identity_principal_id" {
   description = "Principal ID — use to filter the Activity Log for automated changes."
   value       = azurerm_user_assigned_identity.remediation.principal_id
 }
+
+output "fafo_initiative_assignment_id" {
+  description = "The Track C initiative assignment (cge-fafo-hipaa) — cross-check against submission/ evidence."
+  value       = azurerm_management_group_policy_assignment.fafo_hipaa.id
+}
+
+output "kql_alert_rule_ids" {
+  description = "The two FAFO detective controls (K1 after-hours admin, K2 failed remediation)."
+  value = [
+    azurerm_monitor_scheduled_query_rules_alert_v2.after_hours_admin.id,
+    azurerm_monitor_scheduled_query_rules_alert_v2.failed_remediation.id,
+  ]
+}
+
+output "ci_plan_role_name" {
+  description = "Custom role for the GitHub OIDC identity (assigned by labs/06-loop/arm-your-fork.sh)."
+  value       = azurerm_role_definition.ci_plan.name
+}

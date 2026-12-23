@@ -1,0 +1,400 @@
+[
+  {
+    "id": "map-hipaa-164-308-a-1-ii-A",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.308(a)(1)(ii)(A)",
+    "title": "Risk analysis",
+    "safeguardType": "Administrative",
+    "csf20": [
+      "ID.RA-01"
+    ],
+    "iso27001": [
+      "8.8"
+    ],
+    "assessmentMatch": [
+      "vulnerab",
+      "update",
+      "endpoint protection",
+      "defender"
+    ],
+    "evidence": {},
+    "bsiGSpp": [
+      "DET.5.1",
+      "DET.5.2",
+      "DET.5.3",
+      "DET.5.4",
+      "DET.5.9",
+      "DET.5.10"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-308-a-1-ii-D",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.308(a)(1)(ii)(D)",
+    "title": "Information system activity review",
+    "safeguardType": "Administrative",
+    "csf20": [
+      "DE.CM-03"
+    ],
+    "iso27001": [
+      "8.16"
+    ],
+    "assessmentMatch": [
+      "diagnostic",
+      "activity log",
+      "log analytics"
+    ],
+    "evidence": {
+      "detective": "KQL K1 kql-fafo-after-hours-admin (stages/01-foundation/kql-alerts.tf)"
+    },
+    "bsiGSpp": [
+      "DET.4.1",
+      "DET.4.2",
+      "DET.4.3",
+      "DET.4.6",
+      "DET.4.11",
+      "DET.4.12",
+      "DET.4.13",
+      "DET.4.14"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-308-a-4",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.308(a)(4)",
+    "title": "Information access management",
+    "safeguardType": "Administrative",
+    "csf20": [
+      "PR.AA-05"
+    ],
+    "iso27001": [
+      "5.15",
+      "5.18",
+      "8.2"
+    ],
+    "assessmentMatch": [
+      "owner",
+      "permission",
+      "rbac",
+      "guest",
+      "deprecated account"
+    ],
+    "evidence": {
+      "roleAssignments": "privileged",
+      "policy": "cge-fafo-audit-owner"
+    },
+    "bsiGSpp": [
+      "BER.5.1",
+      "BER.5.3",
+      "ARCH.4.1",
+      "GEB.3.3",
+      "BER.5.2",
+      "BER.5.8",
+      "BER.3.5",
+      "BER.5.1.2",
+      "BER.6.5",
+      "SENS.10.2"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-308-a-6",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.308(a)(6)",
+    "title": "Security incident procedures",
+    "safeguardType": "Administrative",
+    "csf20": [
+      "DE.AE-02",
+      "RS.MI-02"
+    ],
+    "iso27001": [
+      "5.25",
+      "5.26"
+    ],
+    "assessmentMatch": [
+      "alert",
+      "incident",
+      "email notification"
+    ],
+    "evidence": {
+      "detective": "KQL K2 kql-fafo-failed-remediation (stages/01-foundation/kql-alerts.tf)"
+    },
+    "bsiGSpp": [
+      "DET.6.1",
+      "REA.2.1",
+      "REA.2.2",
+      "REA.2.6"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-308-a-7-ii-A",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.308(a)(7)(ii)(A)",
+    "title": "Data backup plan",
+    "safeguardType": "Administrative",
+    "csf20": [
+      "PR.DS-11"
+    ],
+    "iso27001": [
+      "8.13"
+    ],
+    "assessmentMatch": [
+      "purge protection",
+      "soft delete",
+      "backup"
+    ],
+    "evidence": {
+      "policy": "cge-fafo-kv-purge-protection"
+    },
+    "bsiGSpp": [
+      "NOT.4.2",
+      "NOT.4.3",
+      "NOT.4.4",
+      "NOT.4.6",
+      "NOT.4.7",
+      "NOT.4.8",
+      "NOT.4.10",
+      "NOT.4.14",
+      "NOT.4.15",
+      "NOT.4.16"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-310-a--d",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.310(a)-(d)",
+    "title": "Physical safeguards (facility, workstation, device and media)",
+    "safeguardType": "Physical",
+    "csf20": [
+      "PR.IR-02"
+    ],
+    "iso27001": [
+      "7.1",
+      "7.2",
+      "7.10"
+    ],
+    "assessmentMatch": [],
+    "evidence": {
+      "inherited": "Microsoft Azure datacenters (Azure HIPAA BAA, SOC 2 / ISO 27001 attestations). Not collectable by this pipeline; shown as inherited."
+    },
+    "bsiGSpp": [
+      "GEB.2.1",
+      "GEB.3.3",
+      "GEB.3.3.1",
+      "GEB.3.3.3",
+      "NOT.4.9",
+      "ASST.3.3",
+      "ASST.3.13",
+      "ASST.3.15",
+      "ASST.7.3",
+      "ASST.7.5",
+      "GEB.8.1"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-312-a-1",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.312(a)(1)",
+    "title": "Access control",
+    "safeguardType": "Technical",
+    "csf20": [
+      "PR.AA-05",
+      "PR.IR-01"
+    ],
+    "iso27001": [
+      "8.20",
+      "8.22",
+      "5.15"
+    ],
+    "assessmentMatch": [
+      "management port",
+      "network security group",
+      "public network access",
+      "internet-facing",
+      "just-in-time",
+      "public access",
+      "network access"
+    ],
+    "evidence": {
+      "policy": "cge-fafo-no-mgmt-ports-internet"
+    },
+    "bsiGSpp": [
+      "ARCH.4.1",
+      "ARCH.5.1",
+      "ARCH.5.2",
+      "ARCH.6.1",
+      "ARCH.2.1",
+      "ARCH.2.2",
+      "ARCH.2.3",
+      "BER.5.1",
+      "BER.5.3",
+      "GEB.3.3"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-312-a-2-iv",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.312(a)(2)(iv)",
+    "title": "Encryption and decryption",
+    "safeguardType": "Technical",
+    "csf20": [
+      "PR.DS-01"
+    ],
+    "iso27001": [
+      "8.24"
+    ],
+    "assessmentMatch": [
+      "encrypt",
+      "customer-managed key",
+      "disk encryption"
+    ],
+    "evidence": {},
+    "bsiGSpp": [
+      "KONF.2.2",
+      "KONF.10.2",
+      "KONF.14.1",
+      "BER.7.1",
+      "BER.7.6",
+      "BER.7.8",
+      "BER.7.15"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-312-b",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.312(b)",
+    "title": "Audit controls",
+    "safeguardType": "Technical",
+    "csf20": [
+      "PR.PS-04"
+    ],
+    "iso27001": [
+      "8.15"
+    ],
+    "assessmentMatch": [
+      "diagnostic",
+      "resource logs",
+      "audit"
+    ],
+    "evidence": {
+      "policy": "cge-dine-storage-diagnostics"
+    },
+    "bsiGSpp": [
+      "DET.3.1",
+      "DET.3.2",
+      "DET.3.3",
+      "DET.3.4"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-312-c-1",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.312(c)(1)",
+    "title": "Integrity",
+    "safeguardType": "Technical",
+    "csf20": [
+      "PR.DS-01"
+    ],
+    "iso27001": [
+      "5.33",
+      "8.24"
+    ],
+    "assessmentMatch": [
+      "immutab",
+      "versioning",
+      "soft delete"
+    ],
+    "evidence": {
+      "config": "WORM immutability policy on the reports container (stages/03-evidence-store/main.tf)"
+    },
+    "bsiGSpp": [
+      "BES.6.5",
+      "ASST.7.2",
+      "NOT.4.5",
+      "KONF.2.2",
+      "KONF.10.2",
+      "KONF.14.1",
+      "BER.7.1",
+      "BER.7.6",
+      "BER.7.8",
+      "BER.7.15"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-312-d",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.312(d)",
+    "title": "Person or entity authentication",
+    "safeguardType": "Technical",
+    "csf20": [
+      "PR.AA-01",
+      "PR.AA-03"
+    ],
+    "iso27001": [
+      "5.16",
+      "5.17",
+      "8.5"
+    ],
+    "assessmentMatch": [
+      "mfa",
+      "multifactor",
+      "multi-factor",
+      "shared key",
+      "local authentication",
+      "managed identit"
+    ],
+    "evidence": {},
+    "bsiGSpp": [
+      "BER.2.1",
+      "BER.3.1",
+      "BER.3.4",
+      "BER.2.5",
+      "BER.3.13",
+      "PERS.6.1",
+      "SENS.4.1",
+      "SENS.4.1.4",
+      "SENS.4.1.6",
+      "BER.6.1",
+      "BER.6.4",
+      "BER.3.19",
+      "KONF.5.1",
+      "KONF.11.1",
+      "BER.6.5"
+    ]
+  },
+  {
+    "id": "map-hipaa-164-312-e-1",
+    "frameworkId": "hipaa-security-rule",
+    "safeguardId": "164.312(e)(1)",
+    "title": "Transmission security",
+    "safeguardType": "Technical",
+    "csf20": [
+      "PR.DS-02"
+    ],
+    "iso27001": [
+      "5.14",
+      "8.24"
+    ],
+    "assessmentMatch": [
+      "https",
+      "tls",
+      "secure transfer",
+      "ftps",
+      "ftp"
+    ],
+    "evidence": {
+      "policy": "cge-fafo-app-https-only"
+    },
+    "bsiGSpp": [
+      "ASST.4.1",
+      "ASST.4.2",
+      "ASST.4.5",
+      "KONF.2.2",
+      "KONF.10.2",
+      "KONF.14.1",
+      "BER.7.1",
+      "BER.7.6",
+      "BER.7.8",
+      "BER.7.15"
+    ]
+  }
+]

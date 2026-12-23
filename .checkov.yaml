@@ -1,0 +1,33 @@
+# checkov configuration for the FAFO capstone.
+# Every skip below is a decision, not an oversight. Each names the check, why it does
+# not apply to a one-subscription sandbox pipeline, and what production would do instead.
+# Anything not listed here must pass.
+framework:
+  - terraform
+skip-check:
+  # --- Network isolation: Functions on the Consumption (Y1) plan cannot join a VNet.
+  #     Production: Flex Consumption/Premium + private endpoints for Cosmos and storage.
+  - CKV_AZURE_59   # storage public network access (func runtime + evidence account; identity-only, no keys)
+  - CKV2_AZURE_33  # storage private endpoint
+  - CKV_AZURE_99   # Cosmos restricted IP access
+  - CKV_AZURE_101  # Cosmos public network access disabled
+  - CKV_AZURE_221  # Function App public network access disabled
+  # --- Customer-managed keys: platform-managed encryption is on everywhere; a CMK needs a
+  #     Key Vault with purge protection (our own F4 control) and is a production step.
+  - CKV_AZURE_100  # Cosmos CMK
+  - CKV2_AZURE_1   # storage CMK
+  # --- Availability: sandbox, LRS, serverless. Production: ZRS/GRS, zone-redundant plans.
+  - CKV_AZURE_206  # storage replication
+  - CKV_AZURE_225  # App Service plan zone redundancy (Y1 has none)
+  - CKV_AZURE_212  # App Service minimum instances (Y1 scales to zero by design)
+  # --- Functions runtime storage: the documented shared-key exception (the Functions host
+  #     needs AzureWebJobsStorage). Evidence and state accounts have shared keys OFF.
+  - CKV2_AZURE_40  # shared key authorization (func_internal only; evidence + state are keyless)
+  - CKV2_AZURE_41  # SAS expiration policy (no SAS is issued by the pipeline)
+  # --- Logging: storage diagnostics are deployed by our DINE policy
+  #     (cge-dine-storage-diagnostics), not per-resource Terraform.
+  - CKV_AZURE_33   # queue service logging
+  - CKV2_AZURE_21  # blob service read logging
+  # --- False positive: azurerm 4.x expresses this as local_authentication_enabled = false
+  #     (set on the evidence Cosmos account and enforced by policy/cosmos_keyless.rego).
+  - CKV_AZURE_140

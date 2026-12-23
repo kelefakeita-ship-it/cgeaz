@@ -28,3 +28,8 @@ output "collector_principal_id" {
   description = "The collector identity — filter logs by this to see every evidence write."
   value       = azurerm_linux_function_app.collectors.identity[0].principal_id
 }
+
+output "role_assignments_container" {
+  description = "FAFO Track C evidence container (access-review snapshots)."
+  value       = azurerm_cosmosdb_sql_container.role_assignments.name
+}
