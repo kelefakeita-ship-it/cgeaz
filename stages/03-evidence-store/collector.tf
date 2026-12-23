@@ -46,6 +46,7 @@ resource "azurerm_linux_function_app" "collectors" {
     "COSMOS_ENDPOINT"                = azurerm_cosmosdb_account.evidence.endpoint
     "COSMOS_DATABASE"                = azurerm_cosmosdb_sql_database.grc.name
     "SUBSCRIPTION_ID"                = local.subscription
+    "SUBSCRIPTION_IDS"               = join(",", local.collected_subscriptions)
     "SCM_DO_BUILD_DURING_DEPLOYMENT" = "true"
     "ENABLE_ORYX_BUILD"              = "true"
   }
@@ -58,6 +59,15 @@ resource "azurerm_linux_function_app" "collectors" {
 # Security Reader at the subscription: read Defender assessments, change nothing.
 resource "azurerm_role_assignment" "collector_security_reader" {
   scope                = "/subscriptions/${local.subscription}"
+  role_definition_name = "Security Reader"
+  principal_id         = azurerm_linux_function_app.collectors.identity[0].principal_id
+}
+
+# FAFO's additional subscriptions get the same read-only grant. Security Reader also
+# carries Microsoft.Authorization/*/read, which is all the roleAssignments collector needs.
+resource "azurerm_role_assignment" "collector_security_reader_additional" {
+  for_each             = toset(var.additional_subscription_ids)
+  scope                = "/subscriptions/${each.value}"
   role_definition_name = "Security Reader"
   principal_id         = azurerm_linux_function_app.collectors.identity[0].principal_id
 }

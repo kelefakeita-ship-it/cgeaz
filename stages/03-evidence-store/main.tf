@@ -1,6 +1,8 @@
 locals {
   evidence_rg  = data.terraform_remote_state.foundation.outputs.evidence_resource_group_name
   subscription = data.terraform_remote_state.foundation.outputs.subscription_id
+  # Every FAFO subscription the collectors sweep. One in the sandbox; more via a variable.
+  collected_subscriptions = distinct(concat([local.subscription], var.additional_subscription_ids))
   common_tags = {
     env     = var.environment
     purpose = "grc-evidence-plane"
@@ -74,6 +76,19 @@ resource "azurerm_cosmosdb_sql_container" "mappings" {
   account_name        = azurerm_cosmosdb_account.evidence.name
   database_name       = azurerm_cosmosdb_sql_database.grc.name
   partition_key_paths = ["/frameworkId"]
+}
+
+# roleAssignments (FAFO Track C): one snapshot document per role assignment per run.
+# Partition key /subscriptionId, deliberately the same as assessments: the access-review
+# question is always "who can touch sub-prod?", so a review reads ONE partition, and
+# FAFO's second and third subscriptions arrive as new partitions with no reshaping.
+# The run history of this container doubles as proof that the timer actually fires.
+resource "azurerm_cosmosdb_sql_container" "role_assignments" {
+  name                = "roleAssignments"
+  resource_group_name = local.evidence_rg
+  account_name        = azurerm_cosmosdb_account.evidence.name
+  database_name       = azurerm_cosmosdb_sql_database.grc.name
+  partition_key_paths = ["/subscriptionId"]
 }
 
 # --- Evidence artifact storage: WORM reports container, zero shared keys. ---

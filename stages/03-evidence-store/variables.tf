@@ -32,3 +32,9 @@ variable "functions_location" {
   type        = string
   default     = "centralus"
 }
+
+variable "additional_subscription_ids" {
+  description = "FAFO's other subscriptions (same list as stage 01). The collectors sweep each one; the collector identity gets Security Reader on each. Empty in the sandbox."
+  type        = list(string)
+  default     = []
+}

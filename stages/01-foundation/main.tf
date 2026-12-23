@@ -12,7 +12,8 @@ resource "azurerm_management_group" "sandbox" {
   display_name               = "GRC Sandbox"
   parent_management_group_id = azurerm_management_group.grc.id
 
-  subscription_ids = [data.azurerm_subscription.current.subscription_id]
+  # The sandbox subscription plus any FAFO subscriptions listed in a variable — never a literal ID.
+  subscription_ids = distinct(concat([data.azurerm_subscription.current.subscription_id], var.additional_subscription_ids))
 }
 
 # --- The sandbox resource group (adopted from Lab 1) ---
