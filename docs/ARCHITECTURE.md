@@ -1,14 +1,17 @@
-# CGE-AZ Pipeline Architecture
+# FAFO GRC Pipeline — Architecture (Track C, Healthcare)
 
-How the starter pipeline is put together: the stage flow, the contracts between
-stages, where data goes, and which identity is allowed to touch what. The capstone
-rubric asks for an architecture doc "showing stage flow and identity boundaries" —
-this is the starter's. Yours should describe *your* pipeline, including every place
-you departed from this one and why.
+How this pipeline is put together: the stage flow, the contracts between stages, where
+data goes, and which identity may touch what. It started as the CGE-AZ starter; every
+place it departs from the starter is marked **FAFO** and explained in
+[section 6](#6-fafo-design-decisions-and-why).
 
 ## 1. Stage flow
 
 ```
+            ┌──────────────┐
+  FAFO      │ 00 state     │  adopts + hardens the state account every stage below trusts
+            └──────┬───────┘
+                   ▼
             ┌──────────────┐    ┌──────────────┐    ┌──────────────────┐
   Lab 1-3   │ 01 foundation│───▶│ 02 activation│    │ 03 evidence store│
             │ MG hierarchy │    │ discover gap │    │ Cosmos + WORM    │
@@ -30,8 +33,10 @@ you departed from this one and why.
 ```
 
 Each stage is a Terraform root module with its own state file in the shared
-`tfstate` container (bootstrapped once by `labs/03-foundation/bootstrap.sh`, the one
-piece that cannot manage itself). Stages are applied in number order and destroyed in
+`tfstate` container. `labs/03-foundation/bootstrap.sh` creates that account once;
+**FAFO:** stage 00 then imports it and owns its configuration from there on (shared
+keys off, versioning, 14-day soft delete, CanNotDelete lock, `prevent_destroy`), with
+its own state under the key `00-state.tfstate` in the same container. Stages are applied in number order and destroyed in
 reverse. Stage 05 is a lab, not a stage directory: it reads stage 04's artifacts and
 produces prose; it never decides anything.
 
@@ -42,9 +47,10 @@ are the interface; everything else is private implementation.
 
 | Stage | Reads from | Publishes |
 |---|---|---|
-| 01 foundation | nothing | `subscription_id`, `management_group_id`, `log_analytics_workspace_id`, `evidence_resource_group_name`, `remediation_identity_id`, `remediation_identity_principal_id` |
+| 00 state | nothing (imports the bootstrap account) | `state_storage_account_id`, `state_shared_key_enabled` (evidence only — backends keep using `backend.hcl`) |
+| 01 foundation | nothing | `subscription_id`, `management_group_id`, `log_analytics_workspace_id`, `evidence_resource_group_name`, `remediation_identity_id`, `remediation_identity_principal_id`, **FAFO** `fafo_initiative_assignment_id`, `kql_alert_rule_ids` |
 | 02 activation | nothing (discovers live state with `azapi` data sources) | Defender plan tiers, the NIST CSF 2.0 assignment |
-| 03 evidence store | 01 | `cosmos_endpoint`, `cosmos_account_id/name`, `evidence_storage_account`, `reports_container`, `collector_function_app`, `collector_principal_id` |
+| 03 evidence store | 01 | `cosmos_endpoint`, `cosmos_account_id/name`, `evidence_storage_account`, `reports_container`, `collector_function_app`, `collector_principal_id`, **FAFO** `role_assignments_container` |
 | 04 reporting | 01, 03 | `reporting_function_app`, `reporter_principal_id` |
 | 06 enforcement | 01 | `remediation_mode` |
 
@@ -60,13 +66,18 @@ untouched and becomes change-managed.
  Defender for Cloud ──(assessments API)──▶ collector Function ──▶ Cosmos: assessments
        │                                   nightly 05:00 UTC          /subscriptionId
        │                                   runId + collectedAt
+ Azure RBAC ──────(roleAssignments API)──▶ FAFO role collector ──▶ Cosmos: roleAssignments
+       │                                   nightly 05:15 UTC          /subscriptionId
+       │                                   one doc per assignment per run (history kept)
+ Activity Log ──▶ Log Analytics ──▶ KQL K1 (after-hours admin), K2 (failed remediation), tripwire
   Azure Policy ──────────────────────────▶ compliance states (portal / KQL)
                                                                     │
-                 frameworks ◀── seed_frameworks.py (CSF 2.0 catalog) │
-                 mappings   ◀── the crosswalk, as data               │
+                 frameworks ◀── seed_frameworks.py (CSF 2.0) + seed_track_c.py (HIPAA)
+                 mappings   ◀── HIPAA → CSF 2.0 → ISO 27001, as data │
                                                                     ▼
                                            reporting Function ◀── reads Cosmos ONLY
-                                           POA&M daily (xlsx+json), SAR weekly (md)
+                                           POA&M daily, SAR weekly, FAFO HIPAA
+                                           Safeguard Report weekly (md + json)
                                                                     │
                                                                     ▼
                                            WORM `reports` container (immutable blob)
@@ -92,6 +103,7 @@ Three rules make this defensible:
 | `assessments` | `/subscriptionId` | Every query the reports run is "this subscription, this run". A second and third subscription land as new partitions with no reshaping — the scale-by-scope requirement in the capstone brief. |
 | `frameworks` | `/frameworkId` | A catalog is read whole, one framework at a time. |
 | `mappings` | `/frameworkId` | The crosswalk is queried per target framework when a report resolves which controls an assessment satisfies. |
+| **FAFO** `roleAssignments` | `/subscriptionId` | The access-review question is always "who can reach *this* subscription (sub-prod)?" — one partition per question. Same key as `assessments`, so subscriptions #2 and #3 land as new partitions with no reshaping. Document ID = hash(`runId`\|assignment ID): unlike assessments we keep every run, because "who had Owner on 3 January" must stay answerable after the grant is gone; a retry of the same run upserts. Object IDs only — no names, no e-mail (no PII in evidence). |
 
 Document IDs in `assessments` are a hash of `assessmentId|resourceId`, so a re-run
 upserts rather than duplicates; lineage comes from `runId` and `collectedAt` on every
@@ -107,9 +119,9 @@ an OIDC federation, and every identity's roles are a whitelist of its job.
 |---|---|---|---|---|
 | **Deployer** (you) | `az login` user | Owner on the subscription; Storage Blob Data Contributor on the evidence account; Cosmos Data Contributor | Apply stages, seed frameworks, prove WORM | Nothing is automated through this identity |
 | **Remediation** `id-grc-remediation-<env>` | User-assigned MI | Monitoring Contributor (sandbox MG); Storage Account Contributor (sandbox MG) *only* when `remediation_mode != audit` | Create diagnostic settings; flip `allowBlobPublicAccess` | Create, delete, or read data from anything |
-| **Collector** `func-grc-collectors-*` | System-assigned MI | Security Reader (subscription); Cosmos Built-in Data Contributor (evidence account) | Read Defender assessments; write evidence | Change posture; write reports |
+| **Collector** `func-grc-collectors-*` | System-assigned MI | Security Reader (each FAFO subscription); Cosmos Built-in Data Contributor (evidence account) | Read Defender assessments and role assignments (`Microsoft.Authorization/*/read` is inside Security Reader — the FAFO collector needed **no new role**); write evidence | Change posture; write reports |
 | **Reporter** `func-grc-reporting-*` | System-assigned MI | Cosmos Built-in Data Reader; Storage Blob Data Contributor (`reports`) | Read evidence; write immutable reports | Read live platform data; write evidence |
-| **CI** (your fork's gate + drift) | GitHub OIDC federation, fork-scoped | Contributor at `mg-grc`; Storage Blob Data Contributor on the state resource group (hardening to a plan-only custom role is a documented exercise) | `terraform plan`, conftest | Write RBAC; hold a secret — there is none |
+| **CI** (your fork's gate + drift) | GitHub OIDC federation, fork-scoped | **FAFO:** custom `GRC Pipeline Plan Reader` at `mg-grc` (read + the list actions refresh needs, defined in stage 01, replaces Contributor); Storage Blob Data Contributor on the state resource group | `terraform plan`, conftest | Write RBAC; hold a secret — there is none |
 
 The boundaries that matter:
 
@@ -145,7 +157,7 @@ detection (`drift.yml`) plans nightly with `-detailed-exitcode` and opens an iss
 when reality has moved away from code; the KQL tripwire in Log Analytics answers the
 other direction — who has been touching reality.
 
-## 5. Where this starter stops and yours begins
+## 5. Where the starter stopped
 
 The rubric grades the pipeline, not the estate (`seed-estate.sh` gives you material
 to find). At minimum your fork must add one policy or control of your own, correctly
@@ -154,3 +166,20 @@ what it checks, which identity acts, what its blast radius is, and why you chose
 effect. Good candidates the seeded estate leaves lying around: management ports open
 to the internet, Key Vaults without purge protection, workload identities holding
 Contributor, resources missing an owner tag.
+
+
+## 6. FAFO design decisions (and why)
+
+| Decision | Why |
+|---|---|
+| **Track C, CSF 2.0 as hub, ISO column** | The hospital deal needs HIPAA; CSF 2.0 lets SOC 2 / 800-53 attach later as data; the GRC team runs an ISO 27001 ISMS and the Swiss IKT-Minimalstandard, both CSF-shaped. |
+| **Four own policies chosen against `seed-estate.sh`** | A control that can never find anything proves nothing. Each FAFO policy has a seeded target: Owner grants (the deployer), `app-fafo-*` (HTTP allowed), `nsg-fafo-open` (22/3389 from Internet), `kv-fafo-*` (no purge protection). A storage-TLS policy was dropped because Azure no longer lets new accounts go below TLS 1.2 — it could never fire. |
+| **Audit first, Deny earned, owner never Deny** | New controls measure before they block. Deny on Owner would also block break-glass access. Escalation is one value in `fafo_policy_effects`, reviewed in a PR. |
+| **Identity block on an Audit-only assignment** | Audit needs none, but the repo gate requires one on every assignment so a later Modify/DINE member cannot silently no-op. The remediation identity gets no extra roles for it. |
+| **KQL as Terraform** | Detective controls defined in the portal are invisible to drift detection and review. K1 excludes pipeline identities (`pipeline_principal_ids`) so it reports people, not automation. |
+| **Activity Log routing moved into stage 01** | From an empty subscription the KQL alerts would otherwise exist with nothing to read. |
+| **Functions in westus3** | The only region with Y1 (consumption) quota on this subscription (`probe-quota.sh`); pinned as the default so CI plans match reality. Cosmos stays in eastus2, Log Analytics in eastus. |
+| **Defender baseline = Key Vault only** | The Storage plan trial is spent and costs ~USD 10/account/month — several times the Lab 1 budget. Free CSPM recommendations still feed the collector. Re-adding it is a one-line reviewed change. |
+| **Stage 00 for state** | The rubric treats the state backend as a controlled resource; Defender flagged its shared keys in Lab 4. |
+| **Multi-subscription by variable** | FAFO has three subscriptions. `additional_subscription_ids` moves them under the governed MG (inheritance on arrival) and into the collectors' sweep; no code change, no hardcoded IDs. |
+| **checkov skips are written down** | `.checkov.yaml` lists each skipped check with its reason (Consumption plan cannot use private endpoints, CMK and zone redundancy are production steps). Everything else must pass. |

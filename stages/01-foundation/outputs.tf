@@ -43,3 +43,8 @@ output "kql_alert_rule_ids" {
     azurerm_monitor_scheduled_query_rules_alert_v2.failed_remediation.id,
   ]
 }
+
+output "ci_plan_role_name" {
+  description = "Custom role for the GitHub OIDC identity (assigned by labs/06-loop/arm-your-fork.sh)."
+  value       = azurerm_role_definition.ci_plan.name
+}

@@ -29,7 +29,18 @@ az ad sp create --id "$APP_ID" --output none 2>/dev/null || true
 SP_ID=$(az ad sp show --id "$APP_ID" --query id -o tsv)
 
 echo ">> Federated credentials for repo:${GH_USER}/${REPO} (pull_request + main)"
-for sub in "repo:${GH_USER}/${REPO}:pull_request|pr" "repo:${GH_USER}/${REPO}:ref:refs/heads/main|main"; do
+# FAFO fix: GitHub may issue OIDC subjects that embed immutable IDs
+# (repo:<owner>@<owner_id>/<repo>@<repo_id>:...). We create both forms so the token
+# exchange works either way. IDs come from the public GitHub API.
+IDS=$(curl -fsSL "https://api.github.com/repos/${GH_USER}/${REPO}" 2>/dev/null \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["owner"]["id"], d["id"])' 2>/dev/null || true)
+OWNER_ID="${IDS%% *}"; REPO_ID="${IDS##* }"
+SUBJECTS=("repo:${GH_USER}/${REPO}:pull_request|pr" "repo:${GH_USER}/${REPO}:ref:refs/heads/main|main")
+if [ -n "$IDS" ]; then
+  SUBJECTS+=("repo:${GH_USER}@${OWNER_ID}/${REPO}@${REPO_ID}:pull_request|pr-v2"
+             "repo:${GH_USER}@${OWNER_ID}/${REPO}@${REPO_ID}:ref:refs/heads/main|main-v2")
+fi
+for sub in "${SUBJECTS[@]}"; do
   SUBJECT="${sub%|*}"; NAME="${sub#*|}"
   az ad app federated-credential create --id "$APP_OBJ" --parameters "{
     \"name\": \"${REPO}-${NAME}\",
@@ -39,13 +50,17 @@ for sub in "repo:${GH_USER}/${REPO}:pull_request|pr" "repo:${GH_USER}/${REPO}:re
   }" --output none 2>/dev/null || echo "   (${REPO}-${NAME} already exists)"
 done
 
-echo ">> Roles: Contributor at mg-grc (plan/refresh needs list-keys + config reads;"
-echo "   Contributor cannot write RBAC) + blob data on the state RG"
+echo ">> Roles: 'GRC Pipeline Plan Reader' at mg-grc (custom whitelist from stage 01 —"
+echo "   plan-only, no write, no RBAC) + blob data on the state RG (state lock)"
+PLAN_ROLE="GRC Pipeline Plan Reader (${ENVIRONMENT:-dev})"
+az role definition list --name "$PLAN_ROLE" --query "[0].name" -o tsv | grep -q . \
+  || { echo "error: role '$PLAN_ROLE' not found — apply stages/01-foundation first" >&2; exit 1; }
 az role assignment create --assignee-object-id "$SP_ID" --assignee-principal-type ServicePrincipal \
-  --role "Contributor" --scope "/providers/Microsoft.Management/managementGroups/mg-grc" --output none 2>/dev/null || true
+  --role "$PLAN_ROLE" --scope "/providers/Microsoft.Management/managementGroups/mg-grc" --output none 2>/dev/null || true
 az role assignment create --assignee-object-id "$SP_ID" --assignee-principal-type ServicePrincipal \
   --role "Storage Blob Data Contributor" \
   --scope "/subscriptions/$SUB_ID/resourceGroups/rg-grc-tfstate" --output none 2>/dev/null || true
+echo "   CI object ID (add to pipeline_principal_ids in stage 01): $SP_ID"
 
 STATE_SA=$(grep storage_account_name "$(dirname "$0")/../03-foundation/backend.hcl" 2>/dev/null | tr -d ' "' | cut -d= -f2 || echo "<from backend.hcl>")
 
