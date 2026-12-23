@@ -17,7 +17,15 @@
       "endpoint protection",
       "defender"
     ],
-    "evidence": {}
+    "evidence": {},
+    "bsiGSpp": [
+      "DET.5.1",
+      "DET.5.2",
+      "DET.5.3",
+      "DET.5.4",
+      "DET.5.9",
+      "DET.5.10"
+    ]
   },
   {
     "id": "map-hipaa-164-308-a-1-ii-D",
@@ -38,7 +46,17 @@
     ],
     "evidence": {
       "detective": "KQL K1 kql-fafo-after-hours-admin (stages/01-foundation/kql-alerts.tf)"
-    }
+    },
+    "bsiGSpp": [
+      "DET.4.1",
+      "DET.4.2",
+      "DET.4.3",
+      "DET.4.6",
+      "DET.4.11",
+      "DET.4.12",
+      "DET.4.13",
+      "DET.4.14"
+    ]
   },
   {
     "id": "map-hipaa-164-308-a-4",
@@ -64,7 +82,19 @@
     "evidence": {
       "roleAssignments": "privileged",
       "policy": "cge-fafo-audit-owner"
-    }
+    },
+    "bsiGSpp": [
+      "BER.5.1",
+      "BER.5.3",
+      "ARCH.4.1",
+      "GEB.3.3",
+      "BER.5.2",
+      "BER.5.8",
+      "BER.3.5",
+      "BER.5.1.2",
+      "BER.6.5",
+      "SENS.10.2"
+    ]
   },
   {
     "id": "map-hipaa-164-308-a-6",
@@ -87,7 +117,13 @@
     ],
     "evidence": {
       "detective": "KQL K2 kql-fafo-failed-remediation (stages/01-foundation/kql-alerts.tf)"
-    }
+    },
+    "bsiGSpp": [
+      "DET.6.1",
+      "REA.2.1",
+      "REA.2.2",
+      "REA.2.6"
+    ]
   },
   {
     "id": "map-hipaa-164-308-a-7-ii-A",
@@ -108,7 +144,19 @@
     ],
     "evidence": {
       "policy": "cge-fafo-kv-purge-protection"
-    }
+    },
+    "bsiGSpp": [
+      "NOT.4.2",
+      "NOT.4.3",
+      "NOT.4.4",
+      "NOT.4.6",
+      "NOT.4.7",
+      "NOT.4.8",
+      "NOT.4.10",
+      "NOT.4.14",
+      "NOT.4.15",
+      "NOT.4.16"
+    ]
   },
   {
     "id": "map-hipaa-164-310-a--d",
@@ -127,7 +175,20 @@
     "assessmentMatch": [],
     "evidence": {
       "inherited": "Microsoft Azure datacenters (Azure HIPAA BAA, SOC 2 / ISO 27001 attestations). Not collectable by this pipeline; shown as inherited."
-    }
+    },
+    "bsiGSpp": [
+      "GEB.2.1",
+      "GEB.3.3",
+      "GEB.3.3.1",
+      "GEB.3.3.3",
+      "NOT.4.9",
+      "ASST.3.3",
+      "ASST.3.13",
+      "ASST.3.15",
+      "ASST.7.3",
+      "ASST.7.5",
+      "GEB.8.1"
+    ]
   },
   {
     "id": "map-hipaa-164-312-a-1",
@@ -155,7 +216,19 @@
     ],
     "evidence": {
       "policy": "cge-fafo-no-mgmt-ports-internet"
-    }
+    },
+    "bsiGSpp": [
+      "ARCH.4.1",
+      "ARCH.5.1",
+      "ARCH.5.2",
+      "ARCH.6.1",
+      "ARCH.2.1",
+      "ARCH.2.2",
+      "ARCH.2.3",
+      "BER.5.1",
+      "BER.5.3",
+      "GEB.3.3"
+    ]
   },
   {
     "id": "map-hipaa-164-312-a-2-iv",
@@ -174,7 +247,16 @@
       "customer-managed key",
       "disk encryption"
     ],
-    "evidence": {}
+    "evidence": {},
+    "bsiGSpp": [
+      "KONF.2.2",
+      "KONF.10.2",
+      "KONF.14.1",
+      "BER.7.1",
+      "BER.7.6",
+      "BER.7.8",
+      "BER.7.15"
+    ]
   },
   {
     "id": "map-hipaa-164-312-b",
@@ -195,7 +277,13 @@
     ],
     "evidence": {
       "policy": "cge-dine-storage-diagnostics"
-    }
+    },
+    "bsiGSpp": [
+      "DET.3.1",
+      "DET.3.2",
+      "DET.3.3",
+      "DET.3.4"
+    ]
   },
   {
     "id": "map-hipaa-164-312-c-1",
@@ -217,7 +305,19 @@
     ],
     "evidence": {
       "config": "WORM immutability policy on the reports container (stages/03-evidence-store/main.tf)"
-    }
+    },
+    "bsiGSpp": [
+      "BES.6.5",
+      "ASST.7.2",
+      "NOT.4.5",
+      "KONF.2.2",
+      "KONF.10.2",
+      "KONF.14.1",
+      "BER.7.1",
+      "BER.7.6",
+      "BER.7.8",
+      "BER.7.15"
+    ]
   },
   {
     "id": "map-hipaa-164-312-d",
@@ -242,7 +342,24 @@
       "local authentication",
       "managed identit"
     ],
-    "evidence": {}
+    "evidence": {},
+    "bsiGSpp": [
+      "BER.2.1",
+      "BER.3.1",
+      "BER.3.4",
+      "BER.2.5",
+      "BER.3.13",
+      "PERS.6.1",
+      "SENS.4.1",
+      "SENS.4.1.4",
+      "SENS.4.1.6",
+      "BER.6.1",
+      "BER.6.4",
+      "BER.3.19",
+      "KONF.5.1",
+      "KONF.11.1",
+      "BER.6.5"
+    ]
   },
   {
     "id": "map-hipaa-164-312-e-1",
@@ -266,6 +383,18 @@
     ],
     "evidence": {
       "policy": "cge-fafo-app-https-only"
-    }
+    },
+    "bsiGSpp": [
+      "ASST.4.1",
+      "ASST.4.2",
+      "ASST.4.5",
+      "KONF.2.2",
+      "KONF.10.2",
+      "KONF.14.1",
+      "BER.7.1",
+      "BER.7.6",
+      "BER.7.8",
+      "BER.7.15"
+    ]
   }
 ]

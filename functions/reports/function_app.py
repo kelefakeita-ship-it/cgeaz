@@ -228,6 +228,7 @@ def generate_safeguard_report() -> dict:
             "type": m.get("safeguardType"),
             "csf20": m.get("csf20"),
             "iso27001": m.get("iso27001"),
+            "bsiGSpp": m.get("bsiGSpp"),
             "status": status,
             "unhealthy": len(unhealthy),
             "healthy": len(healthy),
@@ -253,7 +254,8 @@ def generate_safeguard_report() -> dict:
         f"- **With findings:** {sum(r['status'] == 'Findings' for r in results)}",
         "",
         "Every number below is reproducible with the stored query shown under it.",
-        "Crosswalk: HIPAA Security Rule -> NIST CSF 2.0 -> ISO/IEC 27001:2022 Annex A.",
+        "Crosswalk: HIPAA Security Rule -> NIST CSF 2.0 -> ISO/IEC 27001:2022 Annex A"
+        " -> BSI IT-Grundschutz++ (BSI's own ISO->GS++ map; listed per safeguard below).",
         "",
         "| Safeguard | Title | CSF 2.0 | ISO 27001 | Status | Unhealthy | Privileged RA |",
         "|---|---|---|---|---|---|---|",
@@ -266,6 +268,8 @@ def generate_safeguard_report() -> dict:
     lines.append("")
     for r in results:
         lines += [f"## §{r['safeguardId']} {r['title']}", "", f"- Status: **{r['status']}**"]
+        if r["bsiGSpp"]:
+            lines.append(f"- BSI IT-Grundschutz++ (via ISO {', '.join(r['iso27001'] or [])}): {', '.join(r['bsiGSpp'])}")
         if r["inherited"]:
             lines.append(f"- Inherited: {r['inherited']}")
         if r["enforcedBy"]:

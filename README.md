@@ -26,11 +26,17 @@ HIPAA report. CSF 2.0 is the hub: adding SOC 2 or 800-53 later is a new mappings
 not a new collector. Catalog, crosswalk and report agree because the report reads the
 crosswalk from the store ([frameworks/](frameworks/)).
 
+As a bonus hop for the German-speaking reader, every safeguard also carries its **BSI
+IT-Grundschutz++** requirements. That hop is not hand-made: it is BSI's own published
+ISO 27001 Annex A → Grundschutz++ OSCAL mapping, imported by
+`scripts/build_bsi_crosswalk.py` and checked in CI like every other column.
+
 ## What is mine (beyond the starter)
 
 | Area | What | Where |
 |---|---|---|
 | Framework track | HIPAA Security Rule catalog + HIPAA → CSF 2.0 → ISO 27001 crosswalk as data | `frameworks/`, `labs/04-evidence/seed_track_c.py` |
+| BSI bonus | ISO 27001 → BSI IT-Grundschutz++ from BSI's official OSCAL catalog and mapping (CC BY-SA 4.0), derived onto every safeguard | `scripts/build_bsi_crosswalk.py`, `frameworks/bsi-grundschutz-pp.json`, `docs/CONTROLS.md` |
 | Policies (4) | Owner audit · App Service HTTPS-only · no SSH/RDP from internet · Key Vault purge protection, one initiative `cge-fafo-hipaa`, effects via `fafo_policy_effects` | `stages/01-foundation/fafo-policies.tf` |
 | KQL (2) | K1 admin writes outside Zurich business hours · K2 failed policy remediation, as scheduled query rules | `stages/01-foundation/kql-alerts.tf` |
 | Evidence schema | New container `roleAssignments` (pk `/subscriptionId`) + nightly role-assignment collector | `stages/03-evidence-store/main.tf`, `functions/collect_assessments/` |
@@ -83,8 +89,9 @@ Destroy in reverse (06 → 04 → 03 → 02 → 01). Stage 00 is protected by a 
   documents of every run a submitted report cites, so each number can be recomputed.
   Target before submitting: several weeks of history at the declared cadence.
 - **Crosswalk integrity:** `scripts/validate_crosswalk.py` (CI) resolves every CSF 2.0,
-  HIPAA and ISO ID in `docs/CONTROLS.md` and `frameworks/mappings-hipaa.json` against the
-  catalogs in `frameworks/` (CSF 2.0 generated from NIST's OSCAL catalog).
+  HIPAA, ISO and BSI ID in `docs/CONTROLS.md` and `frameworks/mappings-hipaa.json` against
+  the catalogs in `frameworks/` (CSF 2.0 from NIST's OSCAL catalog, Grundschutz++ from
+  BSI's), and fails if the BSI column drifts from BSI's own ISO → GS++ map.
 - **Gate blocks:** a closed test PR with a red `compliance-gate` run is linked in
   `submission/README.md`.
 
