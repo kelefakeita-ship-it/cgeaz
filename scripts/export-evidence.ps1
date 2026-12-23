@@ -9,7 +9,9 @@
     submission/identities.json       role assignments of every pipeline identity
     submission/reports/              POA&M, SAR, Safeguard reports from the WORM container
     submission/reports-blobs.json    blob list with creation times (timer history)
-    submission/run-history.json      collection runs from Cosmos (scripts/run_history.py)
+    submission/run-history.json      collection runs from Cosmos (scripts/export_store.py)
+    submission/evidence-export/      every stored document of every run the reports cite,
+                                     so each report number can be recomputed
     submission/worm-denied.json      the refused delete against an immutable report
   The subscription and tenant IDs are masked in every file it writes.
 
@@ -55,9 +57,12 @@ $blobs = az storage blob list --auth-mode login --account-name $account -c repor
   --query "[].{name:name, created:properties.creationTime}" -o json
 Save "$out/reports-blobs.json" $blobs
 
-# 4. Run history from the store.
+# 4. Run history + the stored documents behind every cited runId.
 $env:COSMOS_ENDPOINT = TfOut "03-evidence-store" "cosmos_endpoint"
-Save "$out/run-history.json" (python "$root/scripts/run_history.py")
+python "$root/scripts/export_store.py" $out
+Get-ChildItem -Recurse -File "$out/evidence-export", "$out/run-history.json" | ForEach-Object {
+  Mask (Get-Content -Raw $_.FullName) | Set-Content -Encoding utf8 -Path $_.FullName
+}
 
 # 5. WORM proof: try to delete the oldest report and keep the refusal.
 $victim = ($blobs | ConvertFrom-Json | Sort-Object created | Select-Object -First 1).name

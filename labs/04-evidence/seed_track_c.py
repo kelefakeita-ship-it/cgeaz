@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Seed the Track C catalog (HIPAA Security Rule) and its crosswalk into Cosmos.
+"""Seed the Track C catalogs (HIPAA Security Rule, NIST CSF 2.0 subcategories,
+ISO/IEC 27001:2022 subset) and the HIPAA crosswalk into Cosmos.
 
     pip install azure-cosmos azure-identity
     # PowerShell:
@@ -32,6 +33,8 @@ def main() -> int:
     counts = {}
     for filename, container in (
         ("hipaa-security-rule.json", "frameworks"),
+        ("nist-csf-2.0.json", "frameworks"),
+        ("iso-27001-2022.json", "frameworks"),
         ("mappings-hipaa.json", "mappings"),
     ):
         docs = json.loads((ROOT / filename).read_text(encoding="utf-8"))

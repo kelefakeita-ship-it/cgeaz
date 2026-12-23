@@ -51,6 +51,13 @@ jobs:
           docker run --rm -v "${{ github.workspace }}:/project" -w /project
           openpolicyagent/conftest:v0.56.0 verify -p policy
 
+  crosswalk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: every mapped control ID resolves in its catalog
+        run: python3 scripts/validate_crosswalk.py
+
   gitleaks:
     runs-on: ubuntu-latest
     steps:

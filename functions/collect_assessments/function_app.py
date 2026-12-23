@@ -1,8 +1,9 @@
 """CGE-AZ pipeline — Stage 3 collector.
 
 Timer fires nightly -> managed identity -> Defender assessments API -> Cosmos.
-One document per assessment per run, upserted on a deterministic ID so re-runs
-refresh instead of duplicate. Deliberately boring: if you can read this file,
+One document per assessment per run, upserted on a deterministic ID (runId +
+assessment + resource) so a retried run refreshes instead of duplicating, and older
+runs stay queryable for the reports that pinned them. Deliberately boring: if you can read this file,
 you can defend this pipeline's data lineage.
 """
 
@@ -58,9 +59,13 @@ def _collect() -> dict:
                 props.get("resourceDetails", {}).get("Id")
                 or props.get("resourceDetails", {}).get("id", "")
             )
-            # Deterministic ID: same assessment+resource upserts, never duplicates.
+            # Deterministic ID per run: a retry of the same run upserts, never duplicates.
+            # FAFO change: the starter hashed only assessment+resource, so every night
+            # overwrote the previous night and a report pinned to an older runId could no
+            # longer be recomputed from the store. Including runId keeps every run, which
+            # is what makes "every number reproducible with a stored query" true.
             doc_id = hashlib.sha256(
-                f"{assessment['name']}|{resource_id}".encode()
+                f"{run_id}|{assessment['name']}|{resource_id}".encode()
             ).hexdigest()[:32]
 
             container.upsert_item(

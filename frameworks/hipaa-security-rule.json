@@ -106,5 +106,61 @@
     "safeguardId": "164.312(e)(1)",
     "title": "Transmission security",
     "safeguardType": "Technical"
+  },
+  {
+    "id": "hipaa-164-308-a-1-ii-B",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(1)(ii)(B)",
+    "title": "Risk management",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-308-a-3-ii-B",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(3)(ii)(B)",
+    "title": "Workforce clearance procedure",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-308-a-4-ii-C",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(4)(ii)(C)",
+    "title": "Access establishment and modification",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-308-a-5-ii-C",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(5)(ii)(C)",
+    "title": "Log-in monitoring",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-308-a-8",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(8)",
+    "title": "Evaluation",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-316-a",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.316(a)",
+    "title": "Policies and procedures",
+    "safeguardType": "Policies, procedures and documentation"
+  },
+  {
+    "id": "hipaa-164-316-b",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.316(b)",
+    "title": "Documentation",
+    "safeguardType": "Policies, procedures and documentation"
   }
 ]

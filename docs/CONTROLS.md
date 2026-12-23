@@ -71,9 +71,9 @@ The same text sits as a comment block above each definition in `fafo-policies.tf
 
 | Component | Schedule | What it does | CSF 2.0 | HIPAA | ISO 27001 |
 |---|---|---|---|---|---|
-| POA&M generator | daily 06:00 UTC | Weakness management with SLA dates, from the store only | ID.IM-01, GV.RM-01 | 164.308(a)(1)(ii)(B) | 10.2 |
-| SAR generator | Mon 07:00 UTC | Assessment report where every number traces to a stored document | ID.RA-01, GV.OV-01 | 164.308(a)(8) | 9.1 |
-| **FAFO** HIPAA Safeguard Report | Mon 07:30 UTC | Status per HIPAA safeguard via the stored crosswalk; trace query under every number; §164.310 shown as inherited | GV.OV-01, ID.IM-01 | 164.308(a)(8), 164.316(b) | 9.1, 9.3 |
+| POA&M generator | daily 06:00 UTC | Weakness management with SLA dates, from the store only | ID.IM-01, GV.RM-01 | 164.308(a)(1)(ii)(B) | cl. 10.2 |
+| SAR generator | Mon 07:00 UTC | Assessment report where every number traces to a stored document | ID.RA-01, GV.OV-01 | 164.308(a)(8) | cl. 9.1 |
+| **FAFO** HIPAA Safeguard Report | Mon 07:30 UTC | Status per HIPAA safeguard via the stored crosswalk; trace query under every number; §164.310 shown as inherited | GV.OV-01, ID.IM-01 | 164.308(a)(8), 164.316(b) | cl. 9.1, cl. 9.3 |
 
 ## Stage 06 — Enforcement
 

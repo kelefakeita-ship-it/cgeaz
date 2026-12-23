@@ -1,0 +1,233 @@
+[
+  {
+    "id": "iso27001-2022",
+    "frameworkId": "iso-27001-2022",
+    "type": "framework",
+    "name": "ISO/IEC 27001:2022",
+    "note": "Subset: only the Annex A controls and clauses this repo maps to. Titles only; the standard's text is copyrighted."
+  },
+  {
+    "id": "iso-A.5.1",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.1",
+    "title": "Policies for information security"
+  },
+  {
+    "id": "iso-A.5.3",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.3",
+    "title": "Segregation of duties"
+  },
+  {
+    "id": "iso-A.5.9",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.9",
+    "title": "Inventory of information and other associated assets"
+  },
+  {
+    "id": "iso-A.5.14",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.14",
+    "title": "Information transfer"
+  },
+  {
+    "id": "iso-A.5.15",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.15",
+    "title": "Access control"
+  },
+  {
+    "id": "iso-A.5.16",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.16",
+    "title": "Identity management"
+  },
+  {
+    "id": "iso-A.5.17",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.17",
+    "title": "Authentication information"
+  },
+  {
+    "id": "iso-A.5.18",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.18",
+    "title": "Access rights"
+  },
+  {
+    "id": "iso-A.5.25",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.25",
+    "title": "Assessment and decision on information security events"
+  },
+  {
+    "id": "iso-A.5.26",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.26",
+    "title": "Response to information security incidents"
+  },
+  {
+    "id": "iso-A.5.33",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.33",
+    "title": "Protection of records"
+  },
+  {
+    "id": "iso-A.5.35",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "5.35",
+    "title": "Independent review of information security"
+  },
+  {
+    "id": "iso-A.7.1",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "7.1",
+    "title": "Physical security perimeters"
+  },
+  {
+    "id": "iso-A.7.2",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "7.2",
+    "title": "Physical entry"
+  },
+  {
+    "id": "iso-A.7.10",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "7.10",
+    "title": "Storage media"
+  },
+  {
+    "id": "iso-A.8.2",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.2",
+    "title": "Privileged access rights"
+  },
+  {
+    "id": "iso-A.8.3",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.3",
+    "title": "Information access restriction"
+  },
+  {
+    "id": "iso-A.8.5",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.5",
+    "title": "Secure authentication"
+  },
+  {
+    "id": "iso-A.8.8",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.8",
+    "title": "Management of technical vulnerabilities"
+  },
+  {
+    "id": "iso-A.8.9",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.9",
+    "title": "Configuration management"
+  },
+  {
+    "id": "iso-A.8.13",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.13",
+    "title": "Information backup"
+  },
+  {
+    "id": "iso-A.8.15",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.15",
+    "title": "Logging"
+  },
+  {
+    "id": "iso-A.8.16",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.16",
+    "title": "Monitoring activities"
+  },
+  {
+    "id": "iso-A.8.20",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.20",
+    "title": "Networks security"
+  },
+  {
+    "id": "iso-A.8.22",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.22",
+    "title": "Segregation of networks"
+  },
+  {
+    "id": "iso-A.8.24",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.24",
+    "title": "Use of cryptography"
+  },
+  {
+    "id": "iso-A.8.25",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.25",
+    "title": "Secure development life cycle"
+  },
+  {
+    "id": "iso-A.8.28",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.28",
+    "title": "Secure coding"
+  },
+  {
+    "id": "iso-A.8.32",
+    "frameworkId": "iso-27001-2022",
+    "type": "annexA",
+    "controlId": "8.32",
+    "title": "Change management"
+  },
+  {
+    "id": "iso-cl.9.1",
+    "frameworkId": "iso-27001-2022",
+    "type": "clause",
+    "controlId": "cl. 9.1",
+    "title": "Monitoring, measurement, analysis and evaluation"
+  },
+  {
+    "id": "iso-cl.9.3",
+    "frameworkId": "iso-27001-2022",
+    "type": "clause",
+    "controlId": "cl. 9.3",
+    "title": "Management review"
+  },
+  {
+    "id": "iso-cl.10.2",
+    "frameworkId": "iso-27001-2022",
+    "type": "clause",
+    "controlId": "cl. 10.2",
+    "title": "Nonconformity and corrective action"
+  }
+]

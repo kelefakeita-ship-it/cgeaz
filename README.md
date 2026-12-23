@@ -78,7 +78,13 @@ Destroy in reverse (06 → 04 → 03 → 02 → 01). Stage 00 is protected by a 
   reproduces it; POA&M/SAR pin a `runId`.
 - **Run history:** the timers (collector 05:00 and 05:15 UTC, POA&M 06:00 daily, SAR Mon 07:00,
   Safeguard Report Mon 07:30) accumulate `runId`s in Cosmos and blobs in the WORM container;
-  exported by `scripts/export-evidence.ps1` into `submission/`.
+  exported by `scripts/export-evidence.ps1` into `submission/`. Every run is kept in Cosmos
+  (`runId` is part of each document ID), and `submission/evidence-export/` holds the stored
+  documents of every run a submitted report cites, so each number can be recomputed.
+  Target before submitting: several weeks of history at the declared cadence.
+- **Crosswalk integrity:** `scripts/validate_crosswalk.py` (CI) resolves every CSF 2.0,
+  HIPAA and ISO ID in `docs/CONTROLS.md` and `frameworks/mappings-hipaa.json` against the
+  catalogs in `frameworks/` (CSF 2.0 generated from NIST's OSCAL catalog).
 - **Gate blocks:** a closed test PR with a red `compliance-gate` run is linked in
   `submission/README.md`.
 

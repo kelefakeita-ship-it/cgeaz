@@ -105,8 +105,10 @@ Three rules make this defensible:
 | `mappings` | `/frameworkId` | The crosswalk is queried per target framework when a report resolves which controls an assessment satisfies. |
 | **FAFO** `roleAssignments` | `/subscriptionId` | The access-review question is always "who can reach *this* subscription (sub-prod)?" — one partition per question. Same key as `assessments`, so subscriptions #2 and #3 land as new partitions with no reshaping. Document ID = hash(`runId`\|assignment ID): unlike assessments we keep every run, because "who had Owner on 3 January" must stay answerable after the grant is gone; a retry of the same run upserts. Object IDs only — no names, no e-mail (no PII in evidence). |
 
-Document IDs in `assessments` are a hash of `assessmentId|resourceId`, so a re-run
-upserts rather than duplicates; lineage comes from `runId` and `collectedAt` on every
+Document IDs in `assessments` are a hash of `runId|assessmentId|resourceId` (**FAFO:**
+the starter omitted `runId`, so each night overwrote the last and a report pinned to an
+older run could not be recomputed), so a retried run upserts rather than duplicates and
+every run stays queryable; lineage comes from `runId` and `collectedAt` on every
 document. If you change a partition key in your capstone, this table is where you
 defend it. A schema you cannot justify is a schema you copied.
 
