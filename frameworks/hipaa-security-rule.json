@@ -1,0 +1,110 @@
+[
+  {
+    "id": "hipaa-security-rule",
+    "frameworkId": "hipaa-security-rule",
+    "type": "framework",
+    "name": "HIPAA Security Rule (45 CFR Part 164 Subpart C)",
+    "track": "C",
+    "crosswalkTo": [
+      "nist-csf-2.0",
+      "iso-27001-2022"
+    ],
+    "source": "45 CFR 164.308-164.312; crosswalk guidance: NIST SP 800-66 Rev. 2"
+  },
+  {
+    "id": "hipaa-164-308-a-1-ii-A",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(1)(ii)(A)",
+    "title": "Risk analysis",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-308-a-1-ii-D",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(1)(ii)(D)",
+    "title": "Information system activity review",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-308-a-4",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(4)",
+    "title": "Information access management",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-308-a-6",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(6)",
+    "title": "Security incident procedures",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-308-a-7-ii-A",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.308(a)(7)(ii)(A)",
+    "title": "Data backup plan",
+    "safeguardType": "Administrative"
+  },
+  {
+    "id": "hipaa-164-310-a--d",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.310(a)-(d)",
+    "title": "Physical safeguards (facility, workstation, device and media)",
+    "safeguardType": "Physical"
+  },
+  {
+    "id": "hipaa-164-312-a-1",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.312(a)(1)",
+    "title": "Access control",
+    "safeguardType": "Technical"
+  },
+  {
+    "id": "hipaa-164-312-a-2-iv",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.312(a)(2)(iv)",
+    "title": "Encryption and decryption",
+    "safeguardType": "Technical"
+  },
+  {
+    "id": "hipaa-164-312-b",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.312(b)",
+    "title": "Audit controls",
+    "safeguardType": "Technical"
+  },
+  {
+    "id": "hipaa-164-312-c-1",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.312(c)(1)",
+    "title": "Integrity",
+    "safeguardType": "Technical"
+  },
+  {
+    "id": "hipaa-164-312-d",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.312(d)",
+    "title": "Person or entity authentication",
+    "safeguardType": "Technical"
+  },
+  {
+    "id": "hipaa-164-312-e-1",
+    "frameworkId": "hipaa-security-rule",
+    "type": "safeguard",
+    "safeguardId": "164.312(e)(1)",
+    "title": "Transmission security",
+    "safeguardType": "Technical"
+  }
+]
