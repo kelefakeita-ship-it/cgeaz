@@ -1,37 +1,49 @@
 name: compliance-gate
 
 # The pipeline enforces policy on your environment. This gate enforces policy on the
-# pipeline. No governance change merges without passing the same kind of scrutiny the
-# pipeline applies to everything else.
+# pipeline: every stage is planned on every PR and the plan is tested against
+# policy/*.rego. A red gate blocks the merge (branch protection on main).
+#
+# Fixes over the course starter (found while running it on the FAFO fork):
+#  - backend.hcl is gitignored, so CI writes its own from repo variables
+#  - instrumenta/conftest-action cannot parse rego.v1 -> official openpolicyagent/conftest image
+#  - fail-fast matrix cancellations left blob leases (state locks) behind ->
+#    fail-fast: false, a lock timeout, and one gate run per PR at a time
 
 on:
   pull_request:
     branches: [main]
 
 permissions:
-  id-token: write   # OIDC federation — no client secret stored in GitHub, nothing to rotate
+  id-token: write # OIDC federation — no client secret stored in GitHub, nothing to rotate
   contents: read
+
+concurrency:
+  group: compliance-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: false # never kill a plan mid-lock
 
 env:
   ARM_USE_OIDC: "true"
   ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
   ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
   ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  ARM_STORAGE_USE_AZUREAD: "true"
+  TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
   TF_VAR_state_storage_account: ${{ vars.STATE_STORAGE_ACCOUNT }}
   TF_VAR_owner_email: ${{ vars.OWNER_EMAIL }}
+  TF_IN_AUTOMATION: "true"
 
 jobs:
   gate:
-    # Runs only in forks that have been armed (Lab 6: labs/06-loop/arm-your-fork.sh).
-    # The upstream GRCEngClub/cgeaz repo is deliberately NOT armed: on a public repo,
-    # a pull_request OIDC subject matches PRs from any fork — arming upstream would
-    # hand fork PRs a path toward the course subscription. Your fork, your identity,
-    # your sandbox subscription only.
+    # Runs only in forks that have been armed (labs/06-loop/arm-your-fork.sh).
+    # Upstream GRCEngClub/cgeaz is deliberately NOT armed: on a public repo a
+    # pull_request OIDC subject matches PRs from any fork.
     if: ${{ vars.AZURE_CLIENT_ID != '' }}
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        stage: [01-foundation, 03-evidence-store, 04-reporting, 06-enforcement]
+        stage: [00-state, 01-foundation, 02-activation, 03-evidence-store, 04-reporting, 06-enforcement]
     steps:
       - uses: actions/checkout@v4
 
@@ -43,16 +55,23 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
+      - name: write backend.hcl (gitignored locally, generated here)
+        run: |
+          cat > labs/03-foundation/backend.hcl <<HCL
+          resource_group_name  = "rg-grc-tfstate"
+          storage_account_name = "${{ vars.STATE_STORAGE_ACCOUNT }}"
+          container_name       = "tfstate"
+          HCL
+
       - name: terraform validate + plan
         working-directory: stages/${{ matrix.stage }}
         run: |
           terraform init -input=false -backend-config=../../labs/03-foundation/backend.hcl
           terraform validate
-          terraform plan -input=false -out=tf.plan
+          terraform plan -input=false -lock-timeout=5m -out=tf.plan
           terraform show -json tf.plan > plan.json
 
       - name: OPA gate (conftest)
-        uses: instrumenta/conftest-action@master
-        with:
-          files: stages/${{ matrix.stage }}/plan.json
-          policy: policy
+        run: >
+          docker run --rm -v "${{ github.workspace }}:/project" -w /project
+          openpolicyagent/conftest:v0.56.0 test -p policy stages/${{ matrix.stage }}/plan.json

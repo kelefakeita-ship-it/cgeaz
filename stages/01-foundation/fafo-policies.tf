@@ -41,7 +41,7 @@ resource "azurerm_policy_definition" "fafo_audit_owner" {
   parameters          = local.effect_parameter
 
   policy_rule = jsonencode({
-    if = {
+    "if" = {
       allOf = [
         { field = "type", equals = "Microsoft.Authorization/roleAssignments" },
         { field = "Microsoft.Authorization/roleAssignments/roleDefinitionId", like = "*/${local.owner_role_guid}" }
@@ -69,7 +69,7 @@ resource "azurerm_policy_definition" "fafo_app_https_only" {
   parameters          = local.effect_parameter
 
   policy_rule = jsonencode({
-    if = {
+    "if" = {
       allOf = [
         { field = "type", equals = "Microsoft.Web/sites" },
         { field = "Microsoft.Web/sites/httpsOnly", notEquals = true }
@@ -97,18 +97,18 @@ resource "azurerm_policy_definition" "fafo_no_mgmt_ports_internet" {
   parameters          = local.effect_parameter
 
   policy_rule = jsonencode({
-    if = {
+    "if" = {
       allOf = [
         { field = "type", equals = "Microsoft.Network/networkSecurityGroups/securityRules" },
         { field = "Microsoft.Network/networkSecurityGroups/securityRules/access", equals = "Allow" },
         { field = "Microsoft.Network/networkSecurityGroups/securityRules/direction", equals = "Inbound" },
         {
           anyOf = [
-            { field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix", in = ["*", "Internet", "0.0.0.0/0"] },
+            { field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix", "in" = ["*", "Internet", "0.0.0.0/0"] },
             {
               count = {
                 field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]"
-                where = { field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]", in = ["*", "Internet", "0.0.0.0/0"] }
+                where = { field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]", "in" = ["*", "Internet", "0.0.0.0/0"] }
               }
               greater = 0
             }
@@ -116,11 +116,11 @@ resource "azurerm_policy_definition" "fafo_no_mgmt_ports_internet" {
         },
         {
           anyOf = [
-            { field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange", in = ["*", "22", "3389"] },
+            { field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange", "in" = ["*", "22", "3389"] },
             {
               count = {
                 field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]"
-                where = { field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]", in = ["*", "22", "3389"] }
+                where = { field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]", "in" = ["*", "22", "3389"] }
               }
               greater = 0
             }
@@ -150,7 +150,7 @@ resource "azurerm_policy_definition" "fafo_kv_purge_protection" {
   parameters          = local.effect_parameter
 
   policy_rule = jsonencode({
-    if = {
+    "if" = {
       allOf = [
         { field = "type", equals = "Microsoft.KeyVault/vaults" },
         {

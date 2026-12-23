@@ -28,6 +28,8 @@ resource "azurerm_cosmosdb_account" "evidence" {
   # local_authentication_disabled was deprecated in favour of local_authentication_enabled
   # (removed in azurerm v5.0); the boolean inverts, so disabled=true becomes enabled=false.
   local_authentication_enabled = false
+  # Keys cannot be listed/regenerated through data-plane metadata writes either.
+  access_key_metadata_writes_enabled = false
 
   capabilities {
     name = "EnableServerless"
@@ -107,6 +109,11 @@ resource "azurerm_storage_account" "evidence" {
 
   blob_properties {
     versioning_enabled = true
+
+    # Soft delete: an overwritten or deleted artifact outside the WORM container is recoverable.
+    delete_retention_policy {
+      days = 7
+    }
   }
 
   tags = local.common_tags
