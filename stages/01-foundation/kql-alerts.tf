@@ -27,7 +27,9 @@ resource "azurerm_monitor_scheduled_query_rules_alert_v2" "after_hours_admin" {
   enabled              = true
 
   criteria {
-    query                   = <<-KQL
+    # replace(): a Windows checkout (core.autocrlf) puts CR into the heredoc; strip it so a
+    # local apply and the Linux CI plan see the same query and the plan says "No changes".
+    query = replace(<<-KQL
       let pipeline = dynamic([${local.pipeline_principals_kql}]);
       AzureActivity
       | where CategoryValue == "Administrative" and ActivityStatusValue == "Success"
@@ -38,6 +40,7 @@ resource "azurerm_monitor_scheduled_query_rules_alert_v2" "after_hours_admin" {
       | where Hour < ${var.business_hours_start} or Hour >= ${var.business_hours_end} or Day == 0d or Day == 6d
       | project TimeGenerated, LocalTime, Caller, OperationNameValue, _ResourceId
       KQL
+    , "\r", "")
     time_aggregation_method = "Count"
     threshold               = 0
     operator                = "GreaterThan"
@@ -70,13 +73,16 @@ resource "azurerm_monitor_scheduled_query_rules_alert_v2" "failed_remediation" {
   enabled              = true
 
   criteria {
-    query                   = <<-KQL
+    # replace(): a Windows checkout (core.autocrlf) puts CR into the heredoc; strip it so a
+    # local apply and the Linux CI plan see the same query and the plan says "No changes".
+    query = replace(<<-KQL
       let remediation = "${azurerm_user_assigned_identity.remediation.principal_id}";
       AzureActivity
       | where ActivityStatusValue == "Failure"
       | where Caller == remediation or OperationNameValue has "Microsoft.PolicyInsights/remediations"
       | summarize Failures = count(), LastFailure = max(TimeGenerated) by OperationNameValue, _ResourceId
       KQL
+    , "\r", "")
     time_aggregation_method = "Count"
     threshold               = 0
     operator                = "GreaterThan"

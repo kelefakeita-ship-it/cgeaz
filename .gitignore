@@ -4,6 +4,7 @@
 *.tfstate.*
 *.tfplan
 tfplan
+tfplan*
 plan.json
 crash.log
 
