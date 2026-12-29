@@ -32,9 +32,19 @@ echo ">> Federated credentials for repo:${GH_USER}/${REPO} (pull_request + main)
 # FAFO fix: GitHub may issue OIDC subjects that embed immutable IDs
 # (repo:<owner>@<owner_id>/<repo>@<repo_id>:...). We create both forms so the token
 # exchange works either way. IDs come from the public GitHub API.
-IDS=$(curl -fsSL "https://api.github.com/repos/${GH_USER}/${REPO}" 2>/dev/null \
-  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["owner"]["id"], d["id"])' 2>/dev/null || true)
-OWNER_ID="${IDS%% *}"; REPO_ID="${IDS##* }"
+# No python dependency: Git Bash on Windows has no python3 (only python), and a silent
+# failure here skipped the v2 subjects. The first "id" in the API response is the repo,
+# the owner block carries the owner's id.
+REPO_JSON=$(curl -fsSL "https://api.github.com/repos/${GH_USER}/${REPO}" 2>/dev/null || true)
+REPO_ID=$(printf '%s' "$REPO_JSON" | grep -o '"id": *[0-9]*' | head -1 | grep -o '[0-9]*$' || true)
+OWNER_ID=$(printf '%s' "$REPO_JSON" | tr -d '\n' | grep -o '"owner": *{[^}]*' | grep -o '"id": *[0-9]*' | head -1 | grep -o '[0-9]*$' || true)
+IDS=""
+if [ -n "$REPO_ID" ] && [ -n "$OWNER_ID" ]; then
+  IDS="$OWNER_ID $REPO_ID"
+else
+  echo "   WARNING: could not read owner/repo IDs from the GitHub API; ID-based OIDC subjects" >&2
+  echo "   (repo:<owner>@<id>/<repo>@<id>:...) were NOT created. CI login may fail with AADSTS700213." >&2
+fi
 SUBJECTS=("repo:${GH_USER}/${REPO}:pull_request|pr" "repo:${GH_USER}/${REPO}:ref:refs/heads/main|main")
 if [ -n "$IDS" ]; then
   SUBJECTS+=("repo:${GH_USER}@${OWNER_ID}/${REPO}@${REPO_ID}:pull_request|pr-v2"
