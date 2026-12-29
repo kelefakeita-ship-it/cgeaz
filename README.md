@@ -71,7 +71,7 @@ bash users replace `$env:X = "..."` with `export X=...`.
 | 9 | Stage 06 — enforcement in dry-run | apply (`remediation_mode = "dry-run"` by default) |
 | 10 | FAFO estate | `bash seed-estate.sh` (≈ a dozen cheap resources, several deliberately misconfigured) |
 | 11 | Arm the fork | `bash labs/06-loop/arm-your-fork.sh`, set the repo variables, protect `main` with the `compliance-gate` and `static-checks` checks |
-| 12 | Wire the KQL exclusions | after 03/04: put the collector/reporter/CI object IDs in `pipeline_principal_ids` and re-apply 01 |
+| 12 | Wire the KQL exclusions | after 03/04 and arming: put the collector/reporter/CI object IDs in `stages/01-foundation/pipeline-principals.auto.tfvars` (committed, so CI and local plans agree), merge, re-apply 01 |
 
 Destroy in reverse (06 → 04 → 03 → 02 → 01). Stage 00 is protected by a lock and
 `prevent_destroy`; removing the state account is a deliberate two-step change.
