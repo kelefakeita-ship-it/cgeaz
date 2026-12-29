@@ -1,0 +1,11 @@
+# Terraform, Rego, Python and shell must keep LF on every checkout (Windows included):
+# CRLF inside a heredoc becomes a perpetual plan diff, and CRLF breaks bash scripts.
+*.tf      text eol=lf
+*.tfvars  text eol=lf
+*.hcl     text eol=lf
+*.rego    text eol=lf
+*.py      text eol=lf
+*.sh      text eol=lf
+*.json    text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf

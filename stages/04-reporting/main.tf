@@ -73,7 +73,8 @@ resource "azurerm_linux_function_app" "reporting" {
     "REPORTS_ACCOUNT_URL"            = data.azurerm_storage_account.evidence.primary_blob_endpoint
     "REPORTS_CONTAINER"              = "reports"
     "SCM_DO_BUILD_DURING_DEPLOYMENT" = "true"
-    "ENABLE_ORYX_BUILD"              = "true"
+    # ENABLE_ORYX_BUILD is not set here: the zip deploy (--build-remote) manages it and
+    # the platform drops it afterwards, so declaring it made every plan show drift.
   }
 
   tags = local.common_tags

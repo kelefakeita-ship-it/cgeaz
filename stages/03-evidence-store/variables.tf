@@ -38,3 +38,9 @@ variable "additional_subscription_ids" {
   type        = list(string)
   default     = []
 }
+
+variable "deployer_object_id" {
+  description = "Entra object ID of the human who deploys and seeds (gets blob + Cosmos data-plane write). Pinned in deployer.auto.tfvars so CI plans, which run as the CI identity, do not try to move these grants. Empty = whoever runs terraform."
+  type        = string
+  default     = ""
+}
