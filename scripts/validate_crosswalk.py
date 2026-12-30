@@ -50,6 +50,16 @@ def main() -> int:
             errors.append(f"mappings {m['id']}: bsiGSpp differs from BSI's ISO->GS++ map "
                           "(re-run scripts/build_bsi_crosswalk.py)")
 
+    seen = set()
+    for a in load("assessment-map.json"):
+        errors += [f"assessment-map {a['displayName']}: HIPAA {s} not in the mapped safeguards"
+                   for s in a["safeguards"] if s not in {m["safeguardId"] for m in load("mappings-hipaa.json")}]
+        if not a["safeguards"] and not a.get("reason"):
+            errors.append(f"assessment-map {a['displayName']}: out of scope needs a reason")
+        if a["assessmentId"] in seen:
+            errors.append(f"assessment-map: {a['assessmentId']} listed twice")
+        seen.add(a["assessmentId"])
+
     lines = (ROOT / "docs" / "CONTROLS.md").read_text(encoding="utf-8").splitlines()
     iso_col = bsi_col = None
     checked = 0

@@ -10,7 +10,8 @@ files are the only place HIPAA, NIST CSF 2.0, ISO/IEC 27001:2022 and BSI IT-Grun
 | `iso-27001-2022.json` | `frameworks` | The ISO/IEC 27001:2022 Annex A controls and clauses this repo maps to (IDs + titles only) |
 | `bsi-grundschutz-pp.json` | `frameworks` | All 1014 requirements of BSI's Grundschutz++ Anwenderkatalog (label, title, practice, topic), generated from BSI's OSCAL catalog |
 | `iso27001-to-bsi-gspp.json` | `mappings` | BSI's official mapping collection ISO/IEC 27001:2022 Annex A → GS++ (93 controls, with relationship) |
-| `mappings-hipaa.json` | `mappings` | Per safeguard: CSF 2.0 subcategories, ISO 27001 Annex A controls, which stored evidence answers it (`assessmentMatch` patterns on Defender assessment names, `roleAssignments`, the FAFO policy that enforces it); `bsiGSpp` is derived, never edited by hand |
+| `mappings-hipaa.json` | `mappings` | Per safeguard: CSF 2.0 subcategories, ISO 27001 Annex A controls, which stored evidence answers it (`assessmentMatch` title keywords, used only for assessments not listed in `assessment-map.json`, `roleAssignments`, the FAFO policy that enforces it); `bsiGSpp` is derived, never edited by hand |
+| `assessment-map.json` | `mappings` | Reviewed decisions, Defender assessment ID → HIPAA safeguards (the author's mapping); an empty list means out of scope and needs a `reason`. Add the entries the Safeguard Report lists as "not mapped" |
 
 `scripts/validate_crosswalk.py` (CI: static-checks) fails if any ID in the mappings or in
 `docs/CONTROLS.md` does not exist in these catalogs, so a plausible-looking but wrong

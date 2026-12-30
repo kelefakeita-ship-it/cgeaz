@@ -57,6 +57,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: every mapped control ID resolves in its catalog
         run: python3 scripts/validate_crosswalk.py
+      - name: collector and report logic (unit tests, no Azure)
+        run: python3 -m unittest discover -s tests -v
 
   gitleaks:
     runs-on: ubuntu-latest

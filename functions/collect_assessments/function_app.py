@@ -24,6 +24,25 @@ ARM = "https://management.azure.com"
 API_VERSION = "2021-06-01"
 
 
+def _severities(subscription_id: str, token: str) -> dict:
+    """Assessment ID -> severity, categories.
+
+    The assessments list does not return metadata, so severity was always empty and
+    every POA&M item fell back to "Medium". The rating lives in assessmentMetadata;
+    Security Reader already covers it. If that call fails the sweep still runs: a night
+    of findings without a rating beats a night without findings.
+    """
+    url = (
+        f"{ARM}/subscriptions/{subscription_id}"
+        f"/providers/Microsoft.Security/assessmentMetadata?api-version={API_VERSION}"
+    )
+    try:
+        return {m["name"].lower(): m.get("properties", {}) for m in _get_all(url, token)}
+    except requests.RequestException:
+        logging.exception("assessmentMetadata not readable - this run has no severities")
+        return {}
+
+
 def _collect() -> dict:
     subscription_id = os.environ["SUBSCRIPTION_ID"]
     cosmos_endpoint = os.environ["COSMOS_ENDPOINT"]
@@ -47,6 +66,7 @@ def _collect() -> dict:
         f"{ARM}/subscriptions/{subscription_id}"
         f"/providers/Microsoft.Security/assessments?api-version={API_VERSION}"
     )
+    metadata = _severities(subscription_id, token)
     written = 0
     while url:
         resp = requests.get(url, headers={"Authorization": f"Bearer {token}"}, timeout=60)
@@ -55,6 +75,7 @@ def _collect() -> dict:
 
         for assessment in payload.get("value", []):
             props = assessment.get("properties", {})
+            meta = metadata.get(assessment["name"].lower(), {})
             resource_id = (
                 props.get("resourceDetails", {}).get("Id")
                 or props.get("resourceDetails", {}).get("id", "")
@@ -76,8 +97,10 @@ def _collect() -> dict:
                     "displayName": props.get("displayName"),
                     "status": props.get("status", {}).get("code"),
                     "statusCause": props.get("status", {}).get("cause"),
-                    "severity": props.get("metadata", {}).get("severity"),
-                    "categories": props.get("metadata", {}).get("categories"),
+                    # When Defender last changed this status: the start of the SLA clock.
+                    "statusChangedAt": props.get("status", {}).get("statusChangeDate"),
+                    "severity": meta.get("severity"),
+                    "categories": meta.get("categories"),
                     "resourceId": resource_id,
                     "collectedAt": collected_at,
                     "runId": run_id,

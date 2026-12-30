@@ -15,7 +15,7 @@ fafo_definition(rc) if {
 deny contains msg if {
 	some rc in input.resource_changes
 	fafo_definition(rc)
-	not "delete" in rc.change.actions
+	rc.change.actions != ["delete"]
 	params := json.unmarshal(rc.change.after.parameters)
 	not params.effect
 	msg := sprintf("%s: FAFO policy definitions must declare an 'effect' parameter (escalation is a reviewed variable change)", [rc.address])
@@ -24,7 +24,7 @@ deny contains msg if {
 deny contains msg if {
 	some rc in input.resource_changes
 	fafo_definition(rc)
-	not "delete" in rc.change.actions
+	rc.change.actions != ["delete"]
 	rule := json.unmarshal(rc.change.after.policy_rule)
 	rule.then.effect != "[parameters('effect')]"
 	msg := sprintf("%s: FAFO policy rule must use effect \"[parameters('effect')]\", found %v", [rc.address, rule.then.effect])
