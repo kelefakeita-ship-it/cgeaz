@@ -82,10 +82,47 @@ resource "azurerm_policy_definition" "fafo_app_https_only" {
 # --- F3. No SSH/RDP from the internet ----------------------------------------------
 # HIPAA §164.312(a)(1) Access control · CSF 2.0 PR.IR-01 · ISO 27001 A.8.20, A.8.22
 # seed-estate.sh: nsg-fafo-open allows 22 and 3389 from Internet.
-# blast radius (Deny): any NSG rule that opens 22/3389 (or *) inbound from */Internet/
-#   0.0.0.0/0 is refused — admins who rely on direct SSH/RDP must move to Bastion or a
-#   VPN first. Rules embedded inline in an NSG body are evaluated as child resources
+# blast radius (Deny): any NSG rule that opens 22/3389 (or *, or a range around them)
+#   inbound from */Internet/a prefix wider than /8 is refused — admins who rely on
+#   direct SSH/RDP must move to Bastion or a VPN first. Rules embedded inline in an NSG body are evaluated as child resources
 #   by Azure Policy too. rollback: fafo_policy_effects.mgmt_ports = "Audit".
+# The comparison is numeric, not textual: "20-25" contains 22, and "0.0.0.0/1" is half
+# the internet. The if() guards matter: a template error during evaluation counts as an
+# implicit deny, even at Audit. Same pattern as Microsoft's built-in
+# 2c89a2e5-7285-40fe-afe0-ae8654b92fab. Known limit: a source list that adds up to the
+# internet out of many /8 blocks is not recognised.
+locals {
+  nsg = {
+    source  = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix"
+    sources = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]"
+    port    = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange"
+    ports   = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]"
+  }
+  open_sources = ["*", "Any", "Internet", "0.0.0.0"]
+
+  # Value under test: the single field, or the current element inside a count.
+  nsg_value = {
+    source  = "field('${local.nsg.source}')"
+    sources = "first(field('${local.nsg.sources}'))"
+    port    = "field('${local.nsg.port}')"
+    ports   = "first(field('${local.nsg.ports}'))"
+  }
+
+  # Prefix shorter than /8 (fc00::/7, the private IPv6 range, excepted).
+  wide = {
+    for k in ["source", "sources"] : k =>
+    "[if(empty(${local.nsg_value[k]}), 'false', if(contains(${local.nsg_value[k]}, '/'), and(less(int(last(split(${local.nsg_value[k]}, '/'))), 8), not(equals(toLower(${local.nsg_value[k]}), 'fc00::/7'))), 'false'))]"
+  }
+
+  # Range that contains 22 or 3389.
+  port_in_range = {
+    for k in ["port", "ports"] : k => [
+      for p in [22, 3389] :
+      "[if(empty(${local.nsg_value[k]}), 'false', if(contains(${local.nsg_value[k]}, '-'), and(lessOrEquals(int(first(split(${local.nsg_value[k]}, '-'))), ${p}), greaterOrEquals(int(last(split(${local.nsg_value[k]}, '-'))), ${p})), 'false'))]"
+    ]
+  }
+}
+
 resource "azurerm_policy_definition" "fafo_no_mgmt_ports_internet" {
   name                = "cge-fafo-no-mgmt-ports-internet"
   display_name        = "FAFO: SSH and RDP must not be open to the internet"
@@ -104,27 +141,39 @@ resource "azurerm_policy_definition" "fafo_no_mgmt_ports_internet" {
         { field = "Microsoft.Network/networkSecurityGroups/securityRules/direction", equals = "Inbound" },
         {
           anyOf = [
-            { field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix", "in" = ["*", "Internet", "0.0.0.0/0"] },
+            { field = local.nsg.source, "in" = local.open_sources },
+            { value = local.wide.source, equals = "true" },
             {
               count = {
-                field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]"
-                where = { field = "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]", "in" = ["*", "Internet", "0.0.0.0/0"] }
+                field = local.nsg.sources
+                where = {
+                  anyOf = [
+                    { field = local.nsg.sources, "in" = local.open_sources },
+                    { value = local.wide.sources, equals = "true" }
+                  ]
+                }
               }
               greater = 0
             }
           ]
         },
         {
-          anyOf = [
-            { field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange", "in" = ["*", "22", "3389"] },
-            {
+          anyOf = concat(
+            [{ field = local.nsg.port, "in" = ["*", "22", "3389"] }],
+            [for expr in local.port_in_range.port : { value = expr, equals = "true" }],
+            [{
               count = {
-                field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]"
-                where = { field = "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]", "in" = ["*", "22", "3389"] }
+                field = local.nsg.ports
+                where = {
+                  anyOf = concat(
+                    [{ field = local.nsg.ports, "in" = ["*", "22", "3389"] }],
+                    [for expr in local.port_in_range.ports : { value = expr, equals = "true" }]
+                  )
+                }
               }
               greater = 0
-            }
-          ]
+            }]
+          )
         }
       ]
     }

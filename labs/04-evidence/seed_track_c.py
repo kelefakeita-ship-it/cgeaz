@@ -38,6 +38,7 @@ def main() -> int:
         ("bsi-grundschutz-pp.json", "frameworks"),
         ("iso27001-to-bsi-gspp.json", "mappings"),
         ("mappings-hipaa.json", "mappings"),
+        ("assessment-map.json", "mappings"),
     ):
         docs = json.loads((ROOT / filename).read_text(encoding="utf-8"))
         client = db.get_container_client(container)

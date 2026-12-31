@@ -273,7 +273,7 @@
     "assessmentMatch": [
       "diagnostic",
       "resource logs",
-      "audit"
+      "auditing"
     ],
     "evidence": {
       "policy": "cge-dine-storage-diagnostics"

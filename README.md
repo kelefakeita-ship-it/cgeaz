@@ -42,8 +42,8 @@ ISO 27001 Annex A → Grundschutz++ OSCAL mapping, imported by
 | Evidence schema | New container `roleAssignments` (pk `/subscriptionId`) + nightly role-assignment collector | `stages/03-evidence-store/main.tf`, `functions/collect_assessments/` |
 | Report | HIPAA Safeguard Report (weekly, store-only, trace query under every number) | `functions/reports/function_app.py` |
 | State as a control | Stage 00 adopts the state account: shared keys off, soft delete, delete lock | `stages/00-state/` |
-| Gate rules (3) | FAFO effects must be parameterized · Cosmos must be keyless · no SSH/RDP to internet in IaC, with unit tests | `policy/fafo_controls.rego`, `cosmos_keyless.rego`, `nsg_mgmt_ports.rego`, `fafo_test.rego` |
-| CI | Fixed gate (backend, conftest image, locks), new static checks (fmt, validate, tflint, checkov, conftest verify, gitleaks) | `.github/workflows/` |
+| Gate rules (3) | FAFO effects must be parameterized · Cosmos must be keyless · no SSH/RDP to internet in IaC (ranges and disguised sources included), with unit and negative tests | `policy/fafo_controls.rego`, `cosmos_keyless.rego`, `nsg_mgmt_ports.rego`, `fafo_test.rego` |
+| CI | Fixed gate (backend, conftest image, locks), new static checks (fmt, validate, tflint, checkov, conftest verify, report logic tests, gitleaks); drift check is red on drift and when it could not run | `.github/workflows/`, `tests/` |
 | CI identity | Custom role `GRC Pipeline Plan Reader` replaces Contributor; arm script handles GitHub's ID-based OIDC subjects | `stages/01-foundation/identity.tf`, `labs/06-loop/arm-your-fork.sh` |
 | Evidence package | `scripts/export-evidence.ps1` builds `submission/` (plans, identities, reports, run history, WORM refusal), IDs masked | `scripts/` |
 | Multi-subscription | `additional_subscription_ids` moves subs #2/#3 under the governed MG and into the collectors' sweep, no code change | stages 01, 03 |
@@ -81,7 +81,9 @@ Destroy in reverse (06 → 04 → 03 → 02 → 01). Stage 00 is protected by a 
 - **WORM:** the reports container rejects deletes; proof in `submission/worm-denied.json`
   (and [evidence/reports/worm-test.txt](evidence/reports/worm-test.txt) from the labs).
 - **Store-only reports:** every number in the Safeguard Report prints the Cosmos query that
-  reproduces it; POA&M/SAR pin a `runId`.
+  reproduces it; POA&M/SAR pin a `runId`, and each POA&M deadline names the run it counts from.
+- **Nothing dropped quietly:** the Safeguard Report counts the open findings that no safeguard
+  covers; decisions live in `frameworks/assessment-map.json`.
 - **Run history:** the timers (collector 05:00 and 05:15 UTC, POA&M 06:00 daily, SAR Mon 07:00,
   Safeguard Report Mon 07:30) accumulate `runId`s in Cosmos and blobs in the WORM container;
   exported by `scripts/export-evidence.ps1` into `submission/`. Every run is kept in Cosmos

@@ -6,10 +6,12 @@ package main
 
 import rego.v1
 
+keyless(after) if after.local_authentication_enabled == false
+
 deny contains msg if {
 	some rc in input.resource_changes
 	rc.type == "azurerm_cosmosdb_account"
-	not "delete" in rc.change.actions
-	rc.change.after.local_authentication_enabled != false
+	rc.change.actions != ["delete"]
+	not keyless(rc.change.after)
 	msg := sprintf("%s: Cosmos DB must set local_authentication_enabled = false (identity or nothing)", [rc.address])
 }

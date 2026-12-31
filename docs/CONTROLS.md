@@ -27,7 +27,7 @@ file must agree.
 | `cge-dine-storage-diagnostics` | DeployIfNotExists | Logging that enforces its own coverage (remediation identity) | PR.PS-04, DE.CM-01 | 164.312(b) | 8.15 |
 | **FAFO** `cge-fafo-audit-owner` | Audit (stays Audit) | Every Owner role assignment is reported for access review | PR.AA-05 | 164.308(a)(4) | 5.18, 8.2 |
 | **FAFO** `cge-fafo-app-https-only` | Audit → Deny | App Service apps must refuse plain HTTP | PR.DS-02 | 164.312(e)(1) | 5.14, 8.24 |
-| **FAFO** `cge-fafo-no-mgmt-ports-internet` | Audit → Deny | No NSG rule may open 22/3389 to `*`/Internet | PR.IR-01, PR.AA-05 | 164.312(a)(1) | 8.20, 8.22 |
+| **FAFO** `cge-fafo-no-mgmt-ports-internet` | Audit → Deny | No NSG rule may open 22/3389 (alone, in a range or via `*`) to the internet, including IPv6 and prefixes wider than /8 | PR.IR-01, PR.AA-05 | 164.312(a)(1) | 8.20, 8.22 |
 | **FAFO** `cge-fafo-kv-purge-protection` | Audit | Key Vaults holding ePHI keys must survive deletion | PR.DS-11 | 164.308(a)(7)(ii)(A) | 8.13 |
 | **FAFO** initiative `cge-fafo-hipaa` + `fafo_policy_effects` | — | One assignment at the MG; escalation is a one-value reviewed diff | GV.PO-01, GV.RR-02 | 164.316(a) | 5.1, 8.32 |
 | Remediation identity (user-assigned, whitelist roles) | — | Every automated change has one named, auditable author | PR.AA-05, GV.RR-02 | 164.308(a)(4) | 5.3, 8.2 |
@@ -71,9 +71,9 @@ The same text sits as a comment block above each definition in `fafo-policies.tf
 
 | Component | Schedule | What it does | CSF 2.0 | HIPAA | ISO 27001 |
 |---|---|---|---|---|---|
-| POA&M generator | daily 06:00 UTC | Weakness management with SLA dates, from the store only | ID.IM-01, GV.RM-01 | 164.308(a)(1)(ii)(B) | cl. 10.2 |
+| POA&M generator | daily 06:00 UTC | Weakness management from the store only; the SLA runs from first detection by Defender severity (30/90/180 days) and does not move while a finding stays open | ID.IM-01, GV.RM-01 | 164.308(a)(1)(ii)(B) | cl. 10.2 |
 | SAR generator | Mon 07:00 UTC | Assessment report where every number traces to a stored document | ID.RA-01, GV.OV-01 | 164.308(a)(8) | cl. 9.1 |
-| **FAFO** HIPAA Safeguard Report | Mon 07:30 UTC | Status per HIPAA safeguard via the stored crosswalk; trace query under every number; §164.310 shown as inherited | GV.OV-01, ID.IM-01 | 164.308(a)(8), 164.316(b) | cl. 9.1, cl. 9.3 |
+| **FAFO** HIPAA Safeguard Report | Mon 07:30 UTC | Status per HIPAA safeguard via the stored crosswalk and the reviewed assessment map; open findings without a mapping are listed, not dropped; trace query under every number; §164.310 shown as inherited | GV.OV-01, ID.IM-01 | 164.308(a)(8), 164.316(b) | cl. 9.1, cl. 9.3 |
 
 ## Stage 06 — Enforcement
 
@@ -87,14 +87,14 @@ The same text sits as a comment block above each definition in `fafo-policies.tf
 | Rule / workflow | Mistake it makes unmergeable (or detects) | CSF 2.0 | HIPAA | ISO 27001 |
 |---|---|---|---|---|
 | `storage.rego` | Pipeline storage below the pipeline's own standard | PR.DS-01 | 164.312(a)(1) | 8.24 |
-| `policy_identity.rego` | Remediation that silently never runs | PR.PS-01 | 164.308(a)(1)(ii)(B) | 8.9 |
-| `broad_roles.rego` | Owner/Contributor grants in governance code | PR.AA-05 | 164.308(a)(4) | 8.2 |
+| `policy_identity.rego` (**FAFO:** also refuses an empty identity list; one documented exception) | Remediation that silently never runs | PR.PS-01 | 164.308(a)(1)(ii)(B) | 8.9 |
+| `broad_roles.rego` (**FAFO:** by name and by role ID, plus the two roles that hand out roles) | Owner/Contributor/access-administrator grants in governance code | PR.AA-05 | 164.308(a)(4) | 8.2 |
 | **FAFO** `fafo_controls.rego` | A FAFO control whose effect cannot be escalated by variable | GV.PO-01, PR.PS-01 | 164.316(a) | 8.32 |
 | **FAFO** `cosmos_keyless.rego` | A Cosmos account with key auth (incl. the provider default) | PR.AA-01 | 164.312(d) | 8.5 |
-| **FAFO** `nsg_mgmt_ports.rego` | SSH/RDP opened to the internet in IaC (shift-left twin of the policy) | PR.IR-01 | 164.312(a)(1) | 8.20 |
+| **FAFO** `nsg_mgmt_ports.rego` | SSH/RDP opened to the internet in IaC, port ranges and disguised sources included (shift-left twin of the policy) | PR.IR-01 | 164.312(a)(1) | 8.20 |
 | `gate.yml` (plan + conftest on every PR) | Non-compliant plans merging | PR.PS-01 | 164.308(a)(1)(ii)(B) | 8.32 |
-| **FAFO** `static.yml` (fmt, validate, tflint, checkov, conftest verify, gitleaks) | Broken IaC, untested gate rules, stored secrets | PR.PS-01, PR.AA-01 | 164.312(d) | 8.25, 8.28 |
-| `drift.yml` (nightly plan, all six stages) | Reality no longer matching code (detector 1) | DE.CM-09, PR.PS-01 | 164.308(a)(1)(ii)(D) | 8.9 |
+| **FAFO** `static.yml` (fmt, validate, tflint, checkov, conftest verify, report logic tests, gitleaks) | Broken IaC, untested gate rules, wrong report numbers, stored secrets | PR.PS-01, PR.AA-01 | 164.312(d) | 8.25, 8.28 |
+| `drift.yml` (nightly plan, all six stages; red on drift and on a check that could not run) | Reality no longer matching code (detector 1) | DE.CM-09, PR.PS-01 | 164.308(a)(1)(ii)(D) | 8.9 |
 | KQL tripwire + FAFO K1/K2 | Who is touching reality (detector 2) | DE.CM-03, DE.AE-02 | 164.308(a)(1)(ii)(D) | 8.16 |
 
 

@@ -27,6 +27,7 @@ app = func.FunctionApp()
 
 # Severity-based SLAs: a POA&M is a plan, not a list.
 SLA_DAYS = {"High": 30, "Medium": 90, "Low": 180}
+SEVERITY_ORDER = {"High": 0, "Medium": 1, "Low": 2}
 
 
 def _clients():
@@ -63,6 +64,61 @@ def _unhealthy(cosmos, run_id):
     )
 
 
+def _by_severity(doc: dict) -> tuple:
+    return (SEVERITY_ORDER.get(doc.get("severity"), 3), doc.get("displayName") or "")
+
+
+def _finding_key(doc: dict) -> tuple:
+    return (doc.get("assessmentId"), (doc.get("resourceId") or "").lower())
+
+
+def _timestamp(value: str) -> datetime.datetime:
+    # Defender sends 7 fractional digits and a Z; seconds are precise enough for an SLA.
+    return datetime.datetime.fromisoformat(value[:19]).replace(tzinfo=datetime.timezone.utc)
+
+
+def _history(cosmos, collected_at):
+    """Every stored status up to the pinned run - what the SLA clock is computed from."""
+    return list(
+        cosmos.query_items(
+            "SELECT c.assessmentId, c.resourceId, c.status, c.statusChangedAt, c.collectedAt, c.runId"
+            " FROM c WHERE c.collectedAt <= @at",
+            parameters=[{"name": "@at", "value": collected_at}],
+            enable_cross_partition_query=True,
+        )
+    )
+
+
+def _first_detected(history: list) -> dict:
+    """Finding -> (date it opened, runId that shows it).
+
+    The deadline must not move while a finding stays open. It opens at the first stored
+    run of the current unbroken Unhealthy streak, or at Defender's own status-change
+    date where that is earlier. A finding that was Healthy in between is a new finding.
+    """
+    opened = {}
+    for doc in sorted(history, key=lambda d: (d["collectedAt"], d.get("status") == "Unhealthy")):
+        key = _finding_key(doc)
+        if doc.get("status") != "Unhealthy":
+            opened.pop(key, None)
+            continue
+        candidates = [_timestamp(doc["collectedAt"])]
+        if doc.get("statusChangedAt"):
+            candidates.append(_timestamp(doc["statusChangedAt"]))
+        if key not in opened or min(candidates) < opened[key][0]:
+            opened[key] = (min(candidates), doc["runId"])
+    return {k: (when.date(), run) for k, (when, run) in opened.items()}
+
+
+def _owner_pointer(resource_id: str) -> str:
+    """Where the accountable person is recorded. A pointer, not a name: no PII in evidence."""
+    parts = (resource_id or "").split("/")
+    lowered = [p.lower() for p in parts]
+    if "resourcegroups" in lowered[:-1]:
+        return f"tag 'owner' on resource group {parts[lowered.index('resourcegroups') + 1]}"
+    return "subscription owner"
+
+
 def _dated_path(prefix: str, ext: str) -> str:
     now = datetime.datetime.now(datetime.timezone.utc)
     return f"{prefix}/{now:%Y/%m}/{prefix}-{now:%Y-%m-%d}.{ext}"
@@ -72,28 +128,34 @@ def generate_poam() -> dict:
     cosmos, blobs = _clients()
     run_id, collected_at = _latest_run(cosmos)
     findings = _unhealthy(cosmos, run_id) if run_id else []
-    today = datetime.date.today()
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    first_detected = _first_detected(_history(cosmos, collected_at)) if run_id else {}
 
     wb = Workbook()
     ws = wb.active
     ws.title = "POA&M"
     ws.append(
-        ["POA&M ID", "Weakness", "Affected Resource", "Severity",
-         "Detected (run)", "Scheduled Completion", "Owner", "Status"]
+        ["POA&M ID", "Weakness", "Affected Resource", "Severity", "Severity Basis",
+         "Detected (run)", "First Detected", "First Detected (run)",
+         "Scheduled Completion", "Owner", "Status"]
     )
     rows = []
-    for i, f in enumerate(sorted(findings, key=lambda x: x.get("severity") or ""), 1):
+    for i, f in enumerate(sorted(findings, key=_by_severity), 1):
         severity = f.get("severity") or "Medium"
-        due = today + datetime.timedelta(days=SLA_DAYS.get(severity, 90))
+        detected, detected_run = first_detected[_finding_key(f)]
+        due = detected + datetime.timedelta(days=SLA_DAYS.get(severity, 90))
         row = {
             "poamId": f"POAM-{today:%Y%m%d}-{i:03d}",
             "weakness": f.get("displayName"),
             "resourceId": f.get("resourceId"),
             "severity": severity,
+            "severityBasis": "Defender" if f.get("severity") else "default (not rated by Defender)",
             "detectedRun": run_id,
+            "firstDetected": detected.isoformat(),
+            "firstDetectedRun": detected_run,
             "scheduledCompletion": due.isoformat(),
-            "owner": "resource-group owner tag",  # resolved during Domain 5's lab extension
-            "status": "Open",
+            "owner": _owner_pointer(f.get("resourceId")),
+            "status": "Overdue" if due < today else "Open",
         }
         rows.append(row)
         ws.append(list(row.values()))
@@ -124,15 +186,16 @@ def generate_sar() -> dict:
         f"- **Collection run:** `{run_id}`",
         f"- **Collected at:** {collected_at}",
         f"- **Open findings:** {len(findings)}",
-        f"- **By severity:** " + (", ".join(f"{k}: {v}" for k, v in sorted(by_severity.items())) or "none"),
+        f"- **By severity:** " + (", ".join(f"{k}: {v}" for k, v in sorted(
+            by_severity.items(), key=lambda kv: SEVERITY_ORDER.get(kv[0], 3))) or "none"),
         "",
         "## Findings",
         "",
     ]
-    for f in sorted(findings, key=lambda x: x.get("severity") or ""):
+    for f in sorted(findings, key=_by_severity):
         lines += [
             f"### {f.get('displayName')}",
-            f"- Severity: {f.get('severity')}",
+            f"- Severity: {f.get('severity') or 'Unknown'}",
             f"- Resource: `{f.get('resourceId')}`",
             f"- Assessment ID: `{f.get('assessmentId')}` (trace: query the assessments container)",
             "",
@@ -156,6 +219,7 @@ def generate_sar() -> dict:
 # ---------------------------------------------------------------------------
 
 HIPAA = "hipaa-security-rule"
+ASSESSMENT_MAP = "defender-assessments"
 
 
 def _container(name: str):
@@ -175,6 +239,23 @@ def _query(container, sql: str, params=None) -> list:
 def _matches(display_name: str, patterns: list) -> bool:
     name = (display_name or "").lower()
     return any(p.lower() in name for p in patterns)
+
+
+def _classify(doc: dict, by_id: dict, by_title: dict, safeguards: list) -> tuple:
+    """Assessment -> (safeguard IDs, basis, reason).
+
+    Reviewed entries (frameworks/assessment-map.json) win, by assessment ID and then by
+    exact title. Title keywords are only the fallback for assessments nobody has reviewed
+    yet, and the report says so. What matches nothing is listed as unmapped, never dropped.
+    """
+    entry = by_id.get((doc.get("assessmentId") or "").lower()) or by_title.get(
+        (doc.get("displayName") or "").strip().lower()
+    )
+    if entry:
+        return set(entry["safeguards"]), "reviewed", entry.get("reason")
+    hits = {m["safeguardId"] for m in safeguards
+            if _matches(doc.get("displayName"), m.get("assessmentMatch") or [])}
+    return hits, "keyword" if hits else "unmapped", None
 
 
 def generate_safeguard_report() -> dict:
@@ -204,11 +285,26 @@ def generate_safeguard_report() -> dict:
         [{"name": "@fw", "value": HIPAA}],
     )
 
+    reviewed = _query(
+        mappings,
+        "SELECT * FROM c WHERE c.frameworkId = @fw",
+        [{"name": "@fw", "value": ASSESSMENT_MAP}],
+    )
+    by_id = {e["assessmentId"].lower(): e for e in reviewed}
+    by_title = {e["displayName"].strip().lower(): e for e in reviewed}
+    classified = [(d, *_classify(d, by_id, by_title, safeguards)) for d in run_docs]
+    open_findings = [c for c in classified if c[0].get("status") == "Unhealthy"]
+    keyword_only = {d.get("displayName") for d, _, basis, _ in open_findings if basis == "keyword"}
+    unmapped = Counter(d.get("displayName") for d, _, basis, _ in open_findings if basis == "unmapped")
+    out_of_scope = Counter(
+        (d.get("displayName"), reason) for d, ids, basis, reason in open_findings
+        if basis == "reviewed" and not ids
+    )
+
     results = []
     for m in safeguards:
         evidence = m.get("evidence") or {}
-        patterns = m.get("assessmentMatch") or []
-        related = [d for d in run_docs if _matches(d.get("displayName"), patterns)]
+        related = [d for d, ids, _, _ in classified if m.get("safeguardId") in ids]
         unhealthy = [d for d in related if d.get("status") == "Unhealthy"]
         healthy = [d for d in related if d.get("status") == "Healthy"]
         priv = privileged if evidence.get("roleAssignments") == "privileged" else []
@@ -239,7 +335,9 @@ def generate_safeguard_report() -> dict:
             "findings": sorted({d.get("displayName") for d in unhealthy}),
             "trace": {
                 "assessments": "SELECT * FROM c WHERE c.runId = '%s' AND c.status = 'Unhealthy'" % run_id
-                               + " -- then filter displayName by mapping %s.assessmentMatch" % m.get("id"),
+                               + " -- then keep the assessmentIds that mappings (frameworkId '%s') assigns to %s;"
+                                 " unreviewed ones by mapping %s.assessmentMatch"
+                               % (ASSESSMENT_MAP, m.get("safeguardId"), m.get("id")),
                 "roleAssignments": ("SELECT * FROM c WHERE c.runId = '%s' AND c.privileged = true" % role_run_id)
                                    if priv else None,
             },
@@ -252,6 +350,9 @@ def generate_safeguard_report() -> dict:
         f"- **Role-assignment run:** `{role_run_id}`",
         f"- **Safeguards in scope:** {len(results)} (source: `mappings` where frameworkId = '{HIPAA}')",
         f"- **With findings:** {sum(r['status'] == 'Findings' for r in results)}",
+        f"- **Open findings in this run:** {len(open_findings)}, of which mapped to a safeguard: "
+        f"{sum(bool(ids) for _, ids, _, _ in open_findings)}, reviewed as out of scope: "
+        f"{sum(out_of_scope.values())}, **not mapped: {sum(unmapped.values())}**",
         "",
         "Every number below is reproducible with the stored query shown under it.",
         "Crosswalk: HIPAA Security Rule -> NIST CSF 2.0 -> ISO/IEC 27001:2022 Annex A"
@@ -277,11 +378,19 @@ def generate_safeguard_report() -> dict:
         if r["detectedBy"]:
             lines.append(f"- Detective control: {r['detectedBy']}")
         for name in r["findings"]:
-            lines.append(f"- Finding: {name}")
+            note = " (matched by keyword, not reviewed)" if name in keyword_only else ""
+            lines.append(f"- Finding: {name}{note}")
         lines.append(f"- Trace: `{r['trace']['assessments']}`")
         if r["trace"]["roleAssignments"]:
             lines.append(f"- Trace (access): `{r['trace']['roleAssignments']}`")
         lines.append("")
+
+    lines += ["## Findings not mapped to any safeguard", "",
+              "These need a decision in `frameworks/assessment-map.json`.", ""]
+    lines += [f"- {name} ({n})" for name, n in sorted(unmapped.items(), key=str)] or ["- none"]
+    lines += ["", "## Findings reviewed as out of scope", ""]
+    lines += [f"- {name} ({n}): {reason}" for (name, reason), n in sorted(out_of_scope.items(), key=str)] or ["- none"]
+    lines.append("")
 
     md_path = _dated_path("safeguards", "md")
     json_path = _dated_path("safeguards", "json")
@@ -289,6 +398,10 @@ def generate_safeguard_report() -> dict:
     blobs.upload_blob(
         json_path,
         json.dumps({"runId": run_id, "roleRunId": role_run_id, "collectedAt": collected_at,
+                    "openFindings": len(open_findings),
+                    "unmapped": dict(unmapped),
+                    "outOfScope": {name: n for (name, _), n in out_of_scope.items()},
+                    "matchedByKeyword": sorted(keyword_only, key=str),
                     "safeguards": results}, indent=2),
         overwrite=False,
     )

@@ -155,8 +155,8 @@ remediation-task approval.
 **The pipeline on itself.** The compliance gate (`.github/workflows/gate.yml`) runs
 `terraform plan` per stage on every PR and refuses plans that break the repo's own
 standard (`policy/*.rego`: no public blob, no shared keys, no broad roles). Drift
-detection (`drift.yml`) plans nightly with `-detailed-exitcode` and opens an issue
-when reality has moved away from code; the KQL tripwire in Log Analytics answers the
+detection (`drift.yml`) plans nightly with `-detailed-exitcode` and turns red when
+reality has moved away from code or when the check itself could not run; the KQL tripwire in Log Analytics answers the
 other direction — who has been touching reality.
 
 ## 5. Where the starter stopped
@@ -177,11 +177,15 @@ Contributor, resources missing an owner tag.
 | **Track C, CSF 2.0 as hub, ISO column** | The hospital deal needs HIPAA; CSF 2.0 lets SOC 2 / 800-53 attach later as data; the GRC team runs an ISO 27001 ISMS and the Swiss IKT-Minimalstandard, both CSF-shaped. |
 | **Four own policies chosen against `seed-estate.sh`** | A control that can never find anything proves nothing. Each FAFO policy has a seeded target: Owner grants (the deployer), `app-fafo-*` (HTTP allowed), `nsg-fafo-open` (22/3389 from Internet), `kv-fafo-*` (no purge protection). A storage-TLS policy was dropped because Azure no longer lets new accounts go below TLS 1.2 — it could never fire. |
 | **Audit first, Deny earned, owner never Deny** | New controls measure before they block. Deny on Owner would also block break-glass access. Escalation is one value in `fafo_policy_effects`, reviewed in a PR. |
-| **Identity block on an Audit-only assignment** | Audit needs none, but the repo gate requires one on every assignment so a later Modify/DINE member cannot silently no-op. The remediation identity gets no extra roles for it. |
+| **Identity block on an Audit-only assignment** | Audit needs none, but the repo gate requires one on every assignment (exception: the NIST CSF 2.0 view, listed by address in `policy_identity.rego`) so a later Modify/DINE member cannot silently no-op. The remediation identity gets no extra roles for it. |
 | **KQL as Terraform** | Detective controls defined in the portal are invisible to drift detection and review. K1 excludes pipeline identities (`pipeline_principal_ids`) so it reports people, not automation. |
 | **Activity Log routing moved into stage 01** | From an empty subscription the KQL alerts would otherwise exist with nothing to read. |
 | **Functions in westus3** | The only region with Y1 (consumption) quota on this subscription (`probe-quota.sh`); pinned as the default so CI plans match reality. Cosmos stays in eastus2, Log Analytics in eastus. |
 | **Defender baseline = Key Vault only** | The Storage plan trial is spent and costs ~USD 10/account/month — several times the Lab 1 budget. Free CSPM recommendations still feed the collector. Re-adding it is a one-line reviewed change. |
+| **Rules compare meaning, and are tested with ways around them** | The first version of the port rule compared text: "20-25" or `::/0` passed. Policy and Rego now compare numbers, and `policy/fafo_test.rego` holds the disguises as negative tests. Known limit: a source list that adds up to the internet out of many /8 blocks still passes. |
+| **SLA clock starts at first detection** | "Report date + 90 days" moves every day and never expires. The date now comes from the current unbroken Unhealthy streak in Cosmos, or Defender's status-change date if earlier; the POA&M names the run that proves it. |
+| **Severity from `assessmentMetadata`** | The assessments list carries no rating. Where Defender rates nothing, the POA&M says "default" instead of passing Medium off as a finding. |
+| **Assessments mapped by ID, not by title words** | Keywords sent "Audit resource location…" to Audit controls and lost a third of the findings. `frameworks/assessment-map.json` is the reviewed list; keywords are only the marked fallback, and the report counts what is not mapped. |
 | **Stage 00 for state** | The rubric treats the state backend as a controlled resource; Defender flagged its shared keys in Lab 4. |
 | **Multi-subscription by variable** | FAFO has three subscriptions. `additional_subscription_ids` moves them under the governed MG (inheritance on arrival) and into the collectors' sweep; no code change, no hardcoded IDs. |
 | **checkov skips are written down** | `.checkov.yaml` lists each skipped check with its reason (Consumption plan cannot use private endpoints, CMK and zone redundancy are production steps). Everything else must pass. |
