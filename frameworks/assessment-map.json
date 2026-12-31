@@ -1,5 +1,14 @@
 [
   {
+    "id": "map-assessment-6f90a6d6-d4d6-0794-0ec1-98fa77878c2e",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "6f90a6d6-d4d6-0794-0ec1-98fa77878c2e",
+    "displayName": "A maximum of 3 owners should be designated for subscriptions",
+    "safeguards": [
+      "164.308(a)(4)"
+    ]
+  },
+  {
     "id": "map-assessment-109201d2-1f48-78e5-eaa3-1d7f9c879786",
     "frameworkId": "defender-assessments",
     "assessmentId": "109201d2-1f48-78e5-eaa3-1d7f9c879786",
@@ -18,12 +27,30 @@
     ]
   },
   {
+    "id": "map-assessment-a8e611c6-d894-6402-57f7-c69daad86acd",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "a8e611c6-d894-6402-57f7-c69daad86acd",
+    "displayName": "App Service apps should have authentication enabled",
+    "safeguards": [
+      "164.312(d)"
+    ]
+  },
+  {
     "id": "map-assessment-35acf108-84bf-3626-97ee-67a361d32006",
     "frameworkId": "defender-assessments",
     "assessmentId": "35acf108-84bf-3626-97ee-67a361d32006",
     "displayName": "Audit resource location matches resource group location",
     "safeguards": [],
     "reason": "Resource placement convention; protects no ePHI safeguard."
+  },
+  {
+    "id": "map-assessment-9a35f7c3-5ab4-4fb7-8c78-04b2247d551a",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "9a35f7c3-5ab4-4fb7-8c78-04b2247d551a",
+    "displayName": "Authentication should be enabled on Azure Functions",
+    "safeguards": [
+      "164.312(d)"
+    ]
   },
   {
     "id": "map-assessment-276b1952-c364-852b-11e5-657f0fa34dc6",
@@ -35,10 +62,36 @@
     ]
   },
   {
+    "id": "map-assessment-14acab4e-ad95-11ec-b909-0242ac120002",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "14acab4e-ad95-11ec-b909-0242ac120002",
+    "displayName": "Azure Cosmos DB accounts should use Azure Active Directory as the only authentication method",
+    "safeguards": [
+      "164.312(d)"
+    ]
+  },
+  {
     "id": "map-assessment-334a182c-7c2c-41bc-ae1e-55327891ab50",
     "frameworkId": "defender-assessments",
     "assessmentId": "334a182c-7c2c-41bc-ae1e-55327891ab50",
     "displayName": "Azure Cosmos DB should disable public network access",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-e3de1cc0-f4dd-3b34-e496-8b5381ba2d70",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "e3de1cc0-f4dd-3b34-e496-8b5381ba2d70",
+    "displayName": "Azure DDoS Protection Standard should be enabled",
+    "safeguards": [],
+    "reason": "Availability protection against traffic floods; none of the mapped safeguards covers it (contingency operations are not in scope of this crosswalk)."
+  },
+  {
+    "id": "map-assessment-f6b59724-4a05-aa38-33e2-25f15eecf00b",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "f6b59724-4a05-aa38-33e2-25f15eecf00b",
+    "displayName": "Azure Key Vaults should use private link",
     "safeguards": [
       "164.312(a)(1)"
     ]
@@ -71,12 +124,48 @@
     ]
   },
   {
+    "id": "map-assessment-7b3d4796-9400-2904-692b-4a5ede7f0a1e",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "7b3d4796-9400-2904-692b-4a5ede7f0a1e",
+    "displayName": "CORS should not allow every resource to access Function Apps",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-df4d1739-47f0-60c7-1706-3731fea6ab03",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "df4d1739-47f0-60c7-1706-3731fea6ab03",
+    "displayName": "CORS should not allow every resource to access Web Applications",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
     "id": "map-assessment-80dc29d6-9887-4071-a66c-e763376c2de3",
     "frameworkId": "defender-assessments",
     "assessmentId": "80dc29d6-9887-4071-a66c-e763376c2de3",
     "displayName": "CosmosDB accounts should use private link",
     "safeguards": [
       "164.312(a)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-40394a2c-60fb-7cc5-1944-065772e94f05",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "40394a2c-60fb-7cc5-1944-065772e94f05",
+    "displayName": "Diagnostic logs in App Service should be enabled",
+    "safeguards": [
+      "164.312(b)"
+    ]
+  },
+  {
+    "id": "map-assessment-88bbc99c-e5af-ddd7-6105-6150b2bfa519",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "88bbc99c-e5af-ddd7-6105-6150b2bfa519",
+    "displayName": "Diagnostic logs in Key Vault should be enabled",
+    "safeguards": [
+      "164.312(b)"
     ]
   },
   {
@@ -98,6 +187,42 @@
     ]
   },
   {
+    "id": "map-assessment-52f7826a-ace7-3107-dd0d-4875853c1576",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "52f7826a-ace7-3107-dd0d-4875853c1576",
+    "displayName": "Firewall should be enabled on Key Vault",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-05585d51-55bd-5504-3a88-28b546bd2636",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "05585d51-55bd-5504-3a88-28b546bd2636",
+    "displayName": "Flow logs should be configured for every network security group",
+    "safeguards": [
+      "164.312(b)"
+    ]
+  },
+  {
+    "id": "map-assessment-972a6579-f38f-c0b9-1b4b-a5bbeba3ab5b",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "972a6579-f38f-c0b9-1b4b-a5bbeba3ab5b",
+    "displayName": "FTPS should be required in function apps",
+    "safeguards": [
+      "164.312(e)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-19beaa2a-a126-b4dd-6d35-617f6cc83fca",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "19beaa2a-a126-b4dd-6d35-617f6cc83fca",
+    "displayName": "FTPS should be required in web apps",
+    "safeguards": [
+      "164.312(e)(1)"
+    ]
+  },
+  {
     "id": "map-assessment-cb0acdc6-0846-fd48-debe-9905af151b6d",
     "frameworkId": "defender-assessments",
     "assessmentId": "cb0acdc6-0846-fd48-debe-9905af151b6d",
@@ -107,12 +232,23 @@
     ]
   },
   {
-    "id": "map-assessment-964349c3-52e3-be93-244e-fa3cc527f4c9",
+    "id": "map-assessment-4ed62ae4-5072-f9e7-8d94-51c76c48159a",
     "frameworkId": "defender-assessments",
-    "assessmentId": "964349c3-52e3-be93-244e-fa3cc527f4c9",
-    "displayName": "Log Analytics Workspaces should block non-Azure Active Directory based ingestion.",
+    "assessmentId": "4ed62ae4-5072-f9e7-8d94-51c76c48159a",
+    "displayName": "Key vaults should have deletion protection enabled",
     "safeguards": [
-      "164.312(d)"
+      "164.308(a)(7)(ii)(A)",
+      "164.312(c)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-78211c00-15a9-336e-17c4-0b48613dadf4",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "78211c00-15a9-336e-17c4-0b48613dadf4",
+    "displayName": "Key vaults should have soft delete enabled",
+    "safeguards": [
+      "164.308(a)(7)(ii)(A)",
+      "164.312(c)(1)"
     ]
   },
   {
@@ -125,10 +261,46 @@
     ]
   },
   {
+    "id": "map-assessment-964349c3-52e3-be93-244e-fa3cc527f4c9",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "964349c3-52e3-be93-244e-fa3cc527f4c9",
+    "displayName": "Log Analytics Workspaces should block non-Azure Active Directory based ingestion.",
+    "safeguards": [
+      "164.312(d)"
+    ]
+  },
+  {
+    "id": "map-assessment-23aa9cbe-c2fb-6a2f-6c97-885a6d48c4d1",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "23aa9cbe-c2fb-6a2f-6c97-885a6d48c4d1",
+    "displayName": "Managed identity should be enabled on function apps",
+    "safeguards": [
+      "164.312(d)"
+    ]
+  },
+  {
+    "id": "map-assessment-4a3d7cd3-f17c-637a-1ffc-614a01dd03cf",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "4a3d7cd3-f17c-637a-1ffc-614a01dd03cf",
+    "displayName": "Managed identity should be enabled on web apps",
+    "safeguards": [
+      "164.312(d)"
+    ]
+  },
+  {
     "id": "map-assessment-e0e431eb-22b3-4f34-ae0d-5ec229fc28e7",
     "frameworkId": "defender-assessments",
     "assessmentId": "e0e431eb-22b3-4f34-ae0d-5ec229fc28e7",
     "displayName": "Microsoft Defender CSPM should be enabled",
+    "safeguards": [
+      "164.308(a)(1)(ii)(A)"
+    ]
+  },
+  {
+    "id": "map-assessment-96946040-1b25-4dc4-b845-4f341b3fcaab",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "96946040-1b25-4dc4-b845-4f341b3fcaab",
+    "displayName": "Microsoft Defender for APIs should be enabled",
     "safeguards": [
       "164.308(a)(1)(ii)(A)"
     ]
@@ -152,10 +324,64 @@
     ]
   },
   {
+    "id": "map-assessment-58d72d9d-0310-4792-9a3b-6dd111093cdb",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "58d72d9d-0310-4792-9a3b-6dd111093cdb",
+    "displayName": "Microsoft Defender for Azure SQL Database servers should be enabled",
+    "safeguards": [
+      "164.308(a)(1)(ii)(A)"
+    ]
+  },
+  {
+    "id": "map-assessment-e599a9fe-30e3-47c6-a173-8b4b6d9d3255",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "e599a9fe-30e3-47c6-a173-8b4b6d9d3255",
+    "displayName": "Microsoft Defender for Containers should be enabled",
+    "safeguards": [
+      "164.308(a)(1)(ii)(A)"
+    ]
+  },
+  {
+    "id": "map-assessment-b1af52e4-e968-4e2b-b6d0-6736c9651f0a",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "b1af52e4-e968-4e2b-b6d0-6736c9651f0a",
+    "displayName": "Microsoft Defender for Key Vault should be enabled",
+    "safeguards": [
+      "164.308(a)(1)(ii)(A)"
+    ]
+  },
+  {
+    "id": "map-assessment-b6a28450-dd5d-4ba4-8806-245e20ef6632",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "b6a28450-dd5d-4ba4-8806-245e20ef6632",
+    "displayName": "Microsoft Defender for open-source relational databases should be enabled",
+    "safeguards": [
+      "164.308(a)(1)(ii)(A)"
+    ]
+  },
+  {
     "id": "map-assessment-f0fb2a7e-16d5-849f-be57-86db712e9bd0",
     "frameworkId": "defender-assessments",
     "assessmentId": "f0fb2a7e-16d5-849f-be57-86db712e9bd0",
     "displayName": "Microsoft Defender for Resource Manager should be enabled",
+    "safeguards": [
+      "164.308(a)(1)(ii)(A)"
+    ]
+  },
+  {
+    "id": "map-assessment-56a6e81f-7413-4f72-9a1b-aaeeaa87c872",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "56a6e81f-7413-4f72-9a1b-aaeeaa87c872",
+    "displayName": "Microsoft Defender for servers should be enabled",
+    "safeguards": [
+      "164.308(a)(1)(ii)(A)"
+    ]
+  },
+  {
+    "id": "map-assessment-6ac66a74-761f-4a59-928a-d373eea3f028",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "6ac66a74-761f-4a59-928a-d373eea3f028",
+    "displayName": "Microsoft Defender for SQL servers on machines should be enabled",
     "safeguards": [
       "164.308(a)(1)(ii)(A)"
     ]
@@ -170,6 +396,78 @@
     ]
   },
   {
+    "id": "map-assessment-f1f2f7dc-7bd5-18bf-c403-cbbdb7ec3d68",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "f1f2f7dc-7bd5-18bf-c403-cbbdb7ec3d68",
+    "displayName": "Network Watcher should be enabled",
+    "safeguards": [
+      "164.312(b)"
+    ]
+  },
+  {
+    "id": "map-assessment-6dfe6f68-f507-4c6d-915b-cda75e243798",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "6dfe6f68-f507-4c6d-915b-cda75e243798",
+    "displayName": "Overly permissive permissions should not be configured on Function App, Web App or Logic App",
+    "safeguards": [
+      "164.308(a)(4)"
+    ]
+  },
+  {
+    "id": "map-assessment-706b33f0-129e-4ed0-a179-f450b9ee4145",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "706b33f0-129e-4ed0-a179-f450b9ee4145",
+    "displayName": "Privileged roles should not have permanent access at the subscription and resource group level",
+    "safeguards": [
+      "164.308(a)(4)"
+    ]
+  },
+  {
+    "id": "map-assessment-093c685b-56dd-13a3-8ed5-887a001837a2",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "093c685b-56dd-13a3-8ed5-887a001837a2",
+    "displayName": "Remote debugging should be turned off for Function App",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-64b8637e-4e1d-76a9-0fc9-c1e487a97ed8",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "64b8637e-4e1d-76a9-0fc9-c1e487a97ed8",
+    "displayName": "Remote debugging should be turned off for Web Applications",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-5e904850-e4f1-4099-bcac-7bac123ecf36",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "5e904850-e4f1-4099-bcac-7bac123ecf36",
+    "displayName": "Restricted network access should be configured on Internet exposed Function app",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-55ed2823-a834-42bd-96ec-d3d5c97d9c6b",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "55ed2823-a834-42bd-96ec-d3d5c97d9c6b",
+    "displayName": "Role-Based Access Control should be used on Azure Keyvault Services (AKV)",
+    "safeguards": [
+      "164.308(a)(4)"
+    ]
+  },
+  {
+    "id": "map-assessment-1c5de8e1-f68d-6a17-e0d2-ec259c42768c",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "1c5de8e1-f68d-6a17-e0d2-ec259c42768c",
+    "displayName": "Secure transfer to storage accounts should be enabled",
+    "safeguards": [
+      "164.312(e)(1)"
+    ]
+  },
+  {
     "id": "map-assessment-0c176944-befa-3def-f44b-560699988734",
     "frameworkId": "defender-assessments",
     "assessmentId": "0c176944-befa-3def-f44b-560699988734",
@@ -179,10 +477,28 @@
     ]
   },
   {
+    "id": "map-assessment-51fd8bb1-0db4-bbf1-7e2b-cfcba7eb66a6",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "51fd8bb1-0db4-bbf1-7e2b-cfcba7eb66a6",
+    "displayName": "Storage account public access should be disallowed",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
     "id": "map-assessment-cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
     "frameworkId": "defender-assessments",
     "assessmentId": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
     "displayName": "Storage account should use a private link connection",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-47bb383c-8e25-95f0-c2aa-437add1d87d3",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "47bb383c-8e25-95f0-c2aa-437add1d87d3",
+    "displayName": "Storage accounts should be migrated to new Azure Resource Manager resources",
     "safeguards": [
       "164.312(a)(1)"
     ]
@@ -206,6 +522,15 @@
     ]
   },
   {
+    "id": "map-assessment-eade5b56-eefd-444f-95c8-23f29e5d93cb",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "eade5b56-eefd-444f-95c8-23f29e5d93cb",
+    "displayName": "Subnets should be associated with a network security group",
+    "safeguards": [
+      "164.312(a)(1)"
+    ]
+  },
+  {
     "id": "map-assessment-77758c9d-8a56-5f54-6ff7-69a762ca6004",
     "frameworkId": "defender-assessments",
     "assessmentId": "77758c9d-8a56-5f54-6ff7-69a762ca6004",
@@ -221,6 +546,33 @@
     "displayName": "There should be more than one owner assigned to subscriptions",
     "safeguards": [
       "164.308(a)(4)"
+    ]
+  },
+  {
+    "id": "map-assessment-15be5f3c-e0a4-c0fa-fbff-8e50339b4b22",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "15be5f3c-e0a4-c0fa-fbff-8e50339b4b22",
+    "displayName": "TLS should be updated to the latest version for function apps",
+    "safeguards": [
+      "164.312(e)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-2a54c352-7ca4-4bae-ad46-47ecd9595bd2",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "2a54c352-7ca4-4bae-ad46-47ecd9595bd2",
+    "displayName": "TLS should be updated to the latest version for web apps",
+    "safeguards": [
+      "164.312(e)(1)"
+    ]
+  },
+  {
+    "id": "map-assessment-1b351b29-41ca-6df5-946c-c190a56be5fe",
+    "frameworkId": "defender-assessments",
+    "assessmentId": "1b351b29-41ca-6df5-946c-c190a56be5fe",
+    "displayName": "Web Application should only be accessible over HTTPS",
+    "safeguards": [
+      "164.312(e)(1)"
     ]
   }
 ]
