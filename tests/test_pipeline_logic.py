@@ -121,6 +121,66 @@ class Poam(unittest.TestCase):
         self.assertEqual([i["severity"] for i in self.items(docs)], ["High", "Medium", "Low"])
 
 
+class RemediationTime(unittest.TestCase):
+    def kpi(self, *docs):
+        last = max(docs, key=lambda d: d["collectedAt"])
+        return reports._remediation_time(list(docs), last["runId"], last["collectedAt"])
+
+    def row(self, kpi, severity):
+        return next(r for r in kpi["bySeverity"] if r["severity"] == severity)
+
+    def test_mean_is_kept_apart_per_severity(self):
+        docs = []
+        for name, severity, fixed_on in (("a", "High", 8), ("b", "High", 10), ("c", "Low", 20)):
+            docs += [doc(6, assessmentId=name, severity=severity),
+                     doc(fixed_on, "Healthy", assessmentId=name, severity=severity)]
+        kpi = self.kpi(*docs)
+        self.assertEqual((self.row(kpi, "High")["closed"], self.row(kpi, "High")["meanDaysToClose"]), (2, 3.0))
+        self.assertEqual(self.row(kpi, "Low")["meanDaysToClose"], 14.0)
+
+    def test_nothing_closed_is_none_not_zero(self):
+        row = self.row(self.kpi(doc(6, severity="High"), doc(9, severity="High")), "High")
+        self.assertEqual((row["closed"], row["meanDaysToClose"], row["open"], row["meanAgeOpenDays"]),
+                         (0, None, 1, 3.0))
+
+    def test_defender_dates_are_used_when_they_fit(self):
+        kpi = self.kpi(doc(6, severity="High", statusChangedAt="2026-12-01T17:00:00Z"),
+                       doc(8, "Healthy", statusChangedAt="2026-12-07T17:00:00Z"))
+        self.assertEqual(kpi["closedFindings"][0]["days"], 6.0)
+        # Defender claims the fix came before a run that still saw the problem: use the run.
+        kpi = self.kpi(doc(6, severity="High"), doc(8, "Healthy", statusChangedAt="2026-12-05T00:00:00Z"))
+        self.assertEqual(kpi["closedFindings"][0]["days"], 2.0)
+
+    def test_reopened_finding_counts_twice(self):
+        kpi = self.kpi(doc(6, severity="High"), doc(7, "Healthy"), doc(8), doc(11, "Healthy"))
+        self.assertEqual([f["days"] for f in kpi["closedFindings"]], [1.0, 3.0])
+
+    def test_gone_or_not_applicable_is_not_a_fix(self):
+        kpi = self.kpi(doc(6, severity="High"), doc(7, "NotApplicable"),
+                       doc(6, assessmentId="gone", severity="High"), doc(8, "Healthy", assessmentId="other"))
+        self.assertEqual((self.row(kpi, "High")["closed"], self.row(kpi, "High")["open"],
+                          kpi["endedWithoutProofOfFix"]), (0, 0, 2))
+
+    def test_rating_comes_from_a_later_run_or_is_declared_missing(self):
+        kpi = self.kpi(doc(6), doc(8, "Healthy", severity="Low"),
+                       doc(6, assessmentId="b"), doc(8, "Healthy", assessmentId="b"))
+        self.assertEqual((self.row(kpi, "Low")["closed"], self.row(kpi, "Not rated")["closed"]), (1, 1))
+
+    def test_late_fix_misses_the_target(self):
+        kpi = self.kpi(doc(6, severity="High", statusChangedAt="2026-10-01T00:00:00Z"), doc(8, "Healthy"))
+        self.assertEqual((self.row(kpi, "High")["closed"], self.row(kpi, "High")["closedWithinTarget"]), (1, 0))
+
+    def test_poam_carries_the_figures(self):
+        blobs = FakeBlobs()
+        docs = [doc(6, severity="High"), doc(8, "Healthy", severity="High"), doc(8, assessmentId="b")]
+        with mock.patch.object(reports, "_clients", lambda: (FakeCosmos(docs), blobs)):
+            reports.generate_poam()
+        data = json.loads(blobs["json"])
+        self.assertEqual(len(data["items"]), 1)
+        self.assertEqual(self.row(data["remediationTime"], "High")["meanDaysToClose"], 2.0)
+        self.assertEqual(data["remediationTime"]["closedFindings"][0]["closedRun"], "run-8")
+
+
 class Mapping(unittest.TestCase):
     def classify(self, title, assessment_id="unknown"):
         return reports._classify({"displayName": title, "assessmentId": assessment_id}, BY_ID, BY_TITLE, SAFEGUARDS)

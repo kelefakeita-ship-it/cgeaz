@@ -71,7 +71,7 @@ The same text sits as a comment block above each definition in `fafo-policies.tf
 
 | Component | Schedule | What it does | CSF 2.0 | HIPAA | ISO 27001 |
 |---|---|---|---|---|---|
-| POA&M generator | daily 06:00 UTC | Weakness management from the store only; the SLA runs from first detection by Defender severity (30/90/180 days) and does not move while a finding stays open | ID.IM-01, GV.RM-01 | 164.308(a)(1)(ii)(B) | cl. 10.2 |
+| POA&M generator | daily 06:00 UTC | Weakness management from the store only; the SLA runs from first detection by Defender severity (30/90/180 days) and does not move while a finding stays open. Also reports the mean time to remediate per severity, with both runs named for every closed finding | ID.IM-01, GV.RM-01 | 164.308(a)(1)(ii)(B) | cl. 10.2 |
 | SAR generator | Mon 07:00 UTC | Assessment report where every number traces to a stored document | ID.RA-01, GV.OV-01 | 164.308(a)(8) | cl. 9.1 |
 | **FAFO** HIPAA Safeguard Report | Mon 07:30 UTC | Status per HIPAA safeguard via the stored crosswalk and the reviewed assessment map; open findings without a mapping are listed, not dropped; trace query under every number; §164.310 shown as inherited | GV.OV-01, ID.IM-01 | 164.308(a)(8), 164.316(b) | cl. 9.1, cl. 9.3 |
 

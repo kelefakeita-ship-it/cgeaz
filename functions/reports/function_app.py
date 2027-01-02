@@ -5,7 +5,7 @@ artifact resolves to a stored, timestamped document. A report that reads live da
 is a report whose numbers can't be reproduced tomorrow; a report that reads the
 store is a fact with a receipt.
 
-Generators here: POA&M (xlsx + json, daily), SAR (markdown, weekly) and the FAFO
+Generators here: POA&M with mean time to remediate per severity (xlsx + json, daily), SAR (markdown, weekly) and the FAFO
 Track C HIPAA Safeguard Report (markdown + json, weekly), all with HTTP triggers for
 labs and demos.
 """
@@ -81,7 +81,8 @@ def _history(cosmos, collected_at):
     """Every stored status up to the pinned run - what the SLA clock is computed from."""
     return list(
         cosmos.query_items(
-            "SELECT c.assessmentId, c.resourceId, c.status, c.statusChangedAt, c.collectedAt, c.runId"
+            "SELECT c.assessmentId, c.displayName, c.resourceId, c.status, c.severity,"
+            " c.statusChangedAt, c.collectedAt, c.runId"
             " FROM c WHERE c.collectedAt <= @at",
             parameters=[{"name": "@at", "value": collected_at}],
             enable_cross_partition_query=True,
@@ -89,25 +90,141 @@ def _history(cosmos, collected_at):
     )
 
 
+def _episodes(history: list) -> tuple:
+    """Walk the stored runs once -> (open episodes by finding, closed episodes).
+
+    An episode is one unbroken Unhealthy streak of one finding. It opens at the first
+    stored run that shows it, or at Defender's own status-change date where that is
+    earlier. It closes at the first Healthy run, or at Defender's date for that change if
+    it lies between the two runs. A finding that comes back is a new episode.
+    Any other status (NotApplicable) ends the episode without a fix: closedAt stays None.
+    """
+    # One status per finding and run; if a run holds both, Unhealthy counts.
+    states = {}
+    for doc in history:
+        slot = (doc["collectedAt"], _finding_key(doc))
+        if slot not in states or doc.get("status") == "Unhealthy":
+            states[slot] = doc
+
+    opened, closed = {}, []
+    for doc in sorted(states.values(), key=lambda d: d["collectedAt"]):
+        key = _finding_key(doc)
+        seen = _timestamp(doc["collectedAt"])
+        changed = _timestamp(doc["statusChangedAt"]) if doc.get("statusChangedAt") else seen
+        if doc.get("status") == "Unhealthy":
+            start = min(seen, changed)
+            episode = opened.setdefault(key, {"openedAt": start, "openedRun": doc["runId"]})
+            if start < episode["openedAt"]:
+                episode.update(openedAt=start, openedRun=doc["runId"])
+            episode.update(lastSeen=seen, displayName=doc.get("displayName"))
+        elif key in opened:
+            episode = opened.pop(key)
+            fixed = doc.get("status") == "Healthy"
+            end = changed if episode["lastSeen"] < changed <= seen else seen
+            closed.append({**episode, "key": key, "closedRun": doc["runId"],
+                           "closedAt": end if fixed else None})
+    return opened, closed
+
+
 def _first_detected(history: list) -> dict:
     """Finding -> (date it opened, runId that shows it).
 
-    The deadline must not move while a finding stays open. It opens at the first stored
-    run of the current unbroken Unhealthy streak, or at Defender's own status-change
-    date where that is earlier. A finding that was Healthy in between is a new finding.
+    The deadline must not move while a finding stays open, see _episodes.
     """
-    opened = {}
-    for doc in sorted(history, key=lambda d: (d["collectedAt"], d.get("status") == "Unhealthy")):
-        key = _finding_key(doc)
-        if doc.get("status") != "Unhealthy":
-            opened.pop(key, None)
-            continue
-        candidates = [_timestamp(doc["collectedAt"])]
-        if doc.get("statusChangedAt"):
-            candidates.append(_timestamp(doc["statusChangedAt"]))
-        if key not in opened or min(candidates) < opened[key][0]:
-            opened[key] = (min(candidates), doc["runId"])
-    return {k: (when.date(), run) for k, (when, run) in opened.items()}
+    return {k: (e["openedAt"].date(), e["openedRun"]) for k, e in _episodes(history)[0].items()}
+
+
+NOT_RATED = "Not rated"
+
+
+def _days(delta: datetime.timedelta) -> float:
+    return delta.total_seconds() / 86400
+
+
+def _mean(values: list):
+    """None, never 0, when there is nothing to average."""
+    return round(sum(values) / len(values), 1) if values else None
+
+
+def _remediation_time(history: list, run_id: str, collected_at: str) -> dict:
+    """Mean time to remediate (MTTR) per severity, from detection to proven fix.
+
+    Only a finding that a later run shows as Healthy counts as remediated. The average of
+    closed findings alone looks best when the hard ones are never closed, so the open ones
+    and their age stand next to it. Ages run to the pinned run, not to "now", so the same
+    stored documents always give the same numbers.
+    """
+    opened, closed = _episodes(history)
+    as_of = _timestamp(collected_at)
+    in_run = {_finding_key(d) for d in history if d["runId"] == run_id}
+    # The rating belongs to the assessment, and runs before 31 December 2026 stored none:
+    # take the latest stored rating of the same assessment.
+    severity = {}
+    for d in sorted(history, key=lambda d: d["collectedAt"]):
+        if d.get("severity"):
+            severity[d["assessmentId"]] = d["severity"]
+
+    fixed = [
+        {
+            "weakness": e["displayName"],
+            "assessmentId": e["key"][0],
+            "resourceId": e["key"][1],
+            "severity": severity.get(e["key"][0], NOT_RATED),
+            "openedAt": e["openedAt"].isoformat(),
+            "openedRun": e["openedRun"],
+            "closedAt": e["closedAt"].isoformat(),
+            "closedRun": e["closedRun"],
+            "days": round(_days(e["closedAt"] - e["openedAt"]), 2),
+        }
+        for e in closed if e["closedAt"]
+    ]
+    still_open = [(severity.get(k[0], NOT_RATED), _days(as_of - e["openedAt"]))
+                  for k, e in opened.items() if k in in_run]
+
+    found = {f["severity"] for f in fixed} | {s for s, _ in still_open}
+    levels = list(SEVERITY_ORDER) + sorted(found - set(SEVERITY_ORDER))
+    rows = []
+    for level in levels:
+        target = SLA_DAYS.get(level, 90)
+        days = [f["days"] for f in fixed if f["severity"] == level]
+        ages = [age for s, age in still_open if s == level]
+        rows.append({
+            "severity": level,
+            "targetDays": target,
+            "closed": len(days),
+            "meanDaysToClose": _mean(days),
+            "closedWithinTarget": sum(d <= target for d in days),
+            "open": len(ages),
+            "meanAgeOpenDays": _mean(ages),
+        })
+    return {
+        "from": min((d["collectedAt"] for d in history), default=None),
+        "to": collected_at,
+        "runs": len({d["runId"] for d in history}),
+        "bySeverity": rows,
+        # Neither fixed nor open: the resource is gone, or the check no longer applies.
+        "endedWithoutProofOfFix": sum(e["closedAt"] is None for e in closed)
+                                  + sum(k not in in_run for k in opened),
+        "closedFindings": sorted(fixed, key=lambda f: (f["closedAt"], f["assessmentId"], f["resourceId"])),
+    }
+
+
+def _add_remediation_sheets(wb, kpi: dict) -> None:
+    ws = wb.create_sheet("Remediation Time")
+    ws.append(["Severity", "Target (days)", "Closed", "Mean days to close (MTTR)",
+               "Closed within target", "Open now", "Mean age of open (days)"])
+    for row in kpi["bySeverity"]:
+        ws.append(["n/a" if v is None else v for v in row.values()])
+    ws.append([])
+    ws.append([f"Basis: {kpi['runs']} stored runs, {kpi['from']} to {kpi['to']}."])
+    ws.append(["Closed = a later run shows the finding as Healthy. n/a = nothing to average yet."])
+    ws.append([f"Ended without proof of a fix (not in the average): {kpi['endedWithoutProofOfFix']}"])
+
+    ws = wb.create_sheet("Closed Findings")
+    ws.append(["Weakness", "Assessment ID", "Affected Resource", "Severity", "Opened",
+               "Opened (run)", "Closed", "Closed (run)", "Days"])
+    for finding in kpi["closedFindings"]:
+        ws.append(list(finding.values()))
 
 
 def _owner_pointer(resource_id: str) -> str:
@@ -129,7 +246,9 @@ def generate_poam() -> dict:
     run_id, collected_at = _latest_run(cosmos)
     findings = _unhealthy(cosmos, run_id) if run_id else []
     today = datetime.datetime.now(datetime.timezone.utc).date()
-    first_detected = _first_detected(_history(cosmos, collected_at)) if run_id else {}
+    history = _history(cosmos, collected_at) if run_id else []
+    first_detected = _first_detected(history)
+    kpi = _remediation_time(history, run_id, collected_at) if run_id else None
 
     wb = Workbook()
     ws = wb.active
@@ -159,6 +278,8 @@ def generate_poam() -> dict:
         }
         rows.append(row)
         ws.append(list(row.values()))
+    if kpi:
+        _add_remediation_sheets(wb, kpi)
 
     xlsx = io.BytesIO()
     wb.save(xlsx)
@@ -167,7 +288,8 @@ def generate_poam() -> dict:
     blobs.upload_blob(xlsx_path, xlsx.getvalue(), overwrite=False)
     blobs.upload_blob(
         json_path,
-        json.dumps({"runId": run_id, "collectedAt": collected_at, "items": rows}, indent=2),
+        json.dumps({"runId": run_id, "collectedAt": collected_at, "items": rows,
+                    "remediationTime": kpi}, indent=2),
         overwrite=False,
     )
     logging.info("POA&M: %d items -> %s", len(rows), xlsx_path)

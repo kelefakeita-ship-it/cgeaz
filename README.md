@@ -41,6 +41,7 @@ ISO 27001 Annex A → Grundschutz++ OSCAL mapping, imported by
 | KQL (2) | K1 admin writes outside Zurich business hours · K2 failed policy remediation, as scheduled query rules | `stages/01-foundation/kql-alerts.tf` |
 | Evidence schema | New container `roleAssignments` (pk `/subscriptionId`) + nightly role-assignment collector | `stages/03-evidence-store/main.tf`, `functions/collect_assessments/` |
 | Report | HIPAA Safeguard Report (weekly, store-only, trace query under every number) | `functions/reports/function_app.py` |
+| Metric | Mean time to remediate (MTTR) per severity in the daily POA&M, next to the number and age of findings still open | `functions/reports/function_app.py` |
 | State as a control | Stage 00 adopts the state account: shared keys off, soft delete, delete lock | `stages/00-state/` |
 | Gate rules (3) | FAFO effects must be parameterized · Cosmos must be keyless · no SSH/RDP to internet in IaC (ranges and disguised sources included), with unit and negative tests | `policy/fafo_controls.rego`, `cosmos_keyless.rego`, `nsg_mgmt_ports.rego`, `fafo_test.rego` |
 | CI | Fixed gate (backend, conftest image, locks), new static checks (fmt, validate, tflint, checkov, conftest verify, report logic tests, gitleaks); drift check is red on drift and when it could not run | `.github/workflows/`, `tests/` |
